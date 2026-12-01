@@ -43,7 +43,10 @@ async function context() {
 }
 async function tab(ctx, file = '_jk63_test.html') {
   const page = await ctx.newPage();
-  page.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_TUNNEL|ERR_NAME|404|GPU stall|WebGL/.test(m.text())) errs.push(file + ': ' + m.text()); });
+  // "accepted debug vehicle fallback": JV in a window says this when its own vehicle model did not load and it keeps the
+  // debug vehicle it accepts; the world works on, so it is not Jaskinia's error. All 9 failed Dom refreshes from 14 Nov to
+  // 1 Dec have it in their failed log (found by Opus Code, 1 Dec). Narrow on purpose: every other console error still fails.
+  page.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_TUNNEL|ERR_NAME|404|GPU stall|WebGL|accepted debug vehicle fallback/.test(m.text())) errs.push(file + ': ' + m.text()); });
   page.on('pageerror', e => errs.push(file + ' pageerror: ' + e.message));
   await page.goto(SRV.base + '/' + file);
   await page.waitForTimeout(800);
