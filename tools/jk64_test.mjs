@@ -316,9 +316,17 @@ if (!ONLY || ONLY === 'ruch' || ONLY === 'skin') {
   ok(d && d.axis.map(Math.abs).join(',') === '1,0,0' && JSON.stringify([d.pivot[1], d.pivot[2]]) === '[0.5,0]' && /^klocek:Axis_Spin/.test(d.z), 'the axis runs through the two empty Axis_Spin bones on the axle line', JSON.stringify(d));
   const vtx = () => J(() => { let m = null; window.__jkRuch.inner.traverse(o => { if (o.isSkinnedMesh) m = o; }); m.skeleton.update(); const { THREE } = Jaskinia.swiat.three(); const a = m.getVertexPosition(0, new THREE.Vector3()).toArray(), b = m.getVertexPosition(40, new THREE.Vector3()).toArray(); return { tire: a, sock: b }; });
   const v0 = await vtx();
-  await page.locator('.mt-ruch button', { hasText: 'Pokaż ruch' }).click(); await wait(900);
-  const v1 = await vtx();
-  const moved = Math.hypot(...v1.tire.map((x, i) => x - v0.tire[i])), still = Math.hypot(...v1.sock.map((x, i) => x - v0.sock[i]));
+  await page.locator('.mt-ruch button', { hasText: 'Pokaż ruch' }).click();
+  // Wait for the turn like "all three parts move at once" above, not one look after a fixed 900 ms: on a slow runner the
+  // turn had barely begun by then (refresh of 4 XII 2026, 05:02 UTC: moved 0.018), and a wheel that keeps turning can
+  // also be back near where it started. The socket must stay still at every look.
+  let moved = 0, still = 0;
+  for (const t0 = Date.now(); moved <= 0.05 && Date.now() - t0 < 6000;) {
+    await wait(120);
+    const v1 = await vtx();
+    moved = Math.max(moved, Math.hypot(...v1.tire.map((x, i) => x - v0.tire[i])));
+    still = Math.max(still, Math.hypot(...v1.sock.map((x, i) => x - v0.sock[i])));
+  }
   ok(moved > 0.05 && still < 1e-9, 'the tire turns with its bone; the socket, bound to another bone, stays', JSON.stringify({ moved, still }));
   await shot('06-skinned');
   await page.locator('.mt-ruch button', { hasText: 'Zatrzymaj' }).click(); await wait(200);
