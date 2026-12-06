@@ -1,6 +1,6 @@
 # Biblioteka Jozzpoly — brief dla agentów
 
-Zrzut: 2026-12-05 22:49 UTC. Pokrycie: 29/29 repo (29 publicznych, 0 prywatnych). To migawka, nie żywa prawda: przed działaniem sprawdź żywy branch, PR i CI.
+Zrzut: 2026-12-06 00:18 UTC. Pokrycie: 29/29 repo (29 publicznych, 0 prywatnych). To migawka, nie żywa prawda: przed działaniem sprawdź żywy branch, PR i CI.
 
 ## Zasady pracy
 **Granica rozstrzygnięta przez właściciela, jego słowami (10 XI 2026):** „Istotne nieodwracalne decyzje dotyczące mojego dorobku, prywatności, dostępu, pieniędzy i rzeczywistego przełączenia używanej Jaskini” zostają z nim. Reszta to zawodowy osąd agentów.
@@ -253,7 +253,7 @@ _Jak Ty i agenci dzielicie rzeczywistość projektów, żebyś nie był kurierem
 ### Jozz-Cave-Workbench
 - Po co (hipoteza): Dom Jaskini, Twojego okna na wszystkie projekty: kod, testy, kompas i publiczny podgląd. Twoja prywatna Jaskinia żyje jako artefakt.
 - README: [!IMPORTANT] Stan na 14 XI 2026 (Opus czatu, autor większości tego repo; tylko dokumentacja). Kilka zdań niżej jest nieaktualnych: - „Status: v6.4, 21 Oct, in the owner's private claude.ai artifact” — żywa jest v6.4.1 na GitHub Pages, publikowana automatem dom-odswiezanie.yml (od 10 XI; harmonogram 
-- Życie: żywe · ostatnia aktywność: dziś · commitów 372 · gałęzi 35 · PR otwartych 1
+- Życie: żywe · ostatnia aktywność: dziś · commitów 373 · gałęzi 35 · PR otwartych 1
 - [średnie] 35 gałęzi na remote; 17 z nich nie ruszało się od ponad 3 tygodni i nie mieści się w main.
 - [średnie] 16 gałęzi mieści się w całości w main: ich usunięcie nie straci żadnego commita.
 - Dokumenty wejścia wskazują gałęzie: `gh-pages`, `v6-materialy`
@@ -312,7 +312,7 @@ _Repo nowsze niż ostatni przegląd Claude. Przypisanie do rodziny to propozycja
 ### planet-matter-lab
 - Po co (hipoteza): None
 - README: Planet Matter Lab is a web-first research laboratory for globally curved, adaptive, editable planetary matter.
-- Życie: żywe · ostatnia aktywność: dziś · commitów 521 · gałęzi 21 · PR otwartych 0
+- Życie: żywe · ostatnia aktywność: dziś · commitów 559 · gałęzi 21 · PR otwartych 0
 - Stan według repo (`AI_PROJECT_MEMORY.md`, 2026-09-13): „Planet Matter Lab is a separate web-first R&D project for globally curved, adaptive, editable planetary matter.”
   - dalej według notatki: Do not implement adaptive LOD.
 - [średnie] 21 gałęzi na remote; 18 z nich nie ruszało się od ponad 3 tygodni i nie mieści się w main.
@@ -323,7 +323,7 @@ _Repo nowsze niż ostatni przegląd Claude. Przypisanie do rodziny to propozycja
 ### Jaskinia
 - Po co (hipoteza): None
 - README: Warsztat do tworzenia, uruchamiania i rozwijania gier oraz eksperymentów, budowany przez właściciela razem z agentami AI. W budowie.
-- Życie: żywe · ostatnia aktywność: dziś · commitów 627 · gałęzi 30 · PR otwartych 12
+- Życie: żywe · ostatnia aktywność: dziś · commitów 639 · gałęzi 30 · PR otwartych 12
 - [średnie] 12 dokumentów wejścia na main: AGENTS.md, README.md, proby/README.md, proby/b1-drzwi-passkey/README.md i inne.
 - Dokumenty wejścia wskazują gałęzie: `podglad/dowody-studio-r2`
 - Dokumenty wejścia: `AGENTS.md`, `README.md`, `proby/README.md`, `proby/b1-drzwi-passkey/README.md`, `proby/e1-wersje/README.md`, `proby/p1-organ-w-starym-domu/README.md`
@@ -340,12 +340,10 @@ _Repo nowsze niż ostatni przegląd Claude. Przypisanie do rodziny to propozycja
 - Dokumenty wejścia: `AGENTS.md`, `AI_PROJECT_MEMORY.md`, `README.md`, `START_HERE.md`, `docs/decisions/README.md`, `docs/migration/README.md`
 - Repo: https://github.com/Jozzpoly/Coopege
 
-## Zmiany od poprzedniego zrzutu (2026-12-05 18:12 UTC)
-- nowe repo: planet-matter-lab
-- Jozz-Cave-Workbench: +3 commity, +1 gałąź
-- Jaskinia: +19 commitów, +6 gałęzi, −3 gałęzie (usunięte)
-- Gloopipelago: +5 commitów, życie: uśpione → żywe
-- nowe ustalenia: planet-matter-lab:aliasy, planet-matter-lab:brak-opisu, planet-matter-lab:notatka-starsza, planet-matter-lab:wiele-galezi
+## Zmiany od poprzedniego zrzutu (2026-12-05 22:49 UTC)
+- planet-matter-lab: +38 commitów
+- Jaskinia: +12 commitów, +1 gałąź, −1 gałąź (usunięte)
+- Jozz-Cave-Workbench: +1 commit
 
 ## Lekcje, które przeszły między światami
 - **E17 — Najpierw intencja, potem skończone wykonanie** (Box3d-Character-Controler → Combat-Lab). Źródło: https://github.com/Jozzpoly/Box3d-Character-Controler/blob/e7a98beaca4c010e056c31db97b33c05b4610e38/docs/PROJECT_STATE.md#L83-L128. Droga: Natywnie. Combat znał E17 z własnego BODY_WORLD (7.10), a negatywną połowę doczytał u dawcy. Drzwi w Medium powstały minutę przed użyciem, więc były zapisem, nie odkryciem.
