@@ -294,7 +294,7 @@
     bindingMode.onchange=()=>sim.setBindingMode(bindingMode.value);
     controls.append(pauseBtn,autoBtn,clearBtn,undoEmitterBtn,redoEmitterBtn,bindingMode,sourceBtn);
     const stage=node('div','r2-stage r2-world'),canvas=node('canvas');canvas.width=740;canvas.height=430;
-    canvas.setAttribute('aria-label','Świat: przeciągnij kółko kotwicy albo koniec strzałki kierunku; poza uchwytami przeciągniesz statek');
+    canvas.setAttribute('aria-label','Żywy świat: przeciągnij kółko kotwicy albo koniec strzałki kierunku; poza uchwytami przeciągniesz statek');
     stage.append(canvas);main.append(stage);
     root.append(node('div','r2-note','Przeciągnij pomarańczową kotwicę lub niebieski koniec strzałki. Jeden gest = jedna odwracalna zmiana. Tryb źródła dotyczy nowych emisji; istniejące zachowują własną semantykę.'));
     box.append(root);
