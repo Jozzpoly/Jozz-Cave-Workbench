@@ -274,35 +274,61 @@
   }
   function worldView(box,ctx){
     const ui=base('world'),{root,status,controls,main,warningEl}=ui;
+    const heading=ui.header.querySelector('strong');
+    if(heading)heading.textContent='Studio R3 · Świat i emiter';
+    root.dataset.studioR3='emitter-authoring';
     const pauseBtn=button('Pauza świata',()=>{sim.pause(!sim.paused);});
     const autoBtn=button('Steruj ręcznie',()=>{sim.auto(!sim.snap().auto);});
     const clearBtn=button('Wyczyść ślad',()=>sim.clear());
     const sourceBtn=button('Otwórz źródło',()=>ctx.openType('studio-r2-source',{w:.46,h:.7}));
-    controls.append(pauseBtn,autoBtn,clearBtn,sourceBtn);
+    const undoEmitterBtn=button('Cofnij gest',()=>sim.undoEmitter());
+    const redoEmitterBtn=button('Ponów gest',()=>sim.redoEmitter());
+    const bindingMode=node('select');
+    bindingMode.setAttribute('aria-label','Zachowanie istniejących emisji');
+    const liveOption=node('option',null,'Żywe wiązanie źródła');liveOption.value='live';
+    const snapshotOption=node('option',null,'Migawka przy emisji');snapshotOption.value='snapshot';
+    bindingMode.append(liveOption,snapshotOption);
+    bindingMode.value=sim.snap().bindingMode;
+    bindingMode.onchange=()=>sim.setBindingMode(bindingMode.value);
+    controls.append(pauseBtn,autoBtn,clearBtn,undoEmitterBtn,redoEmitterBtn,bindingMode,sourceBtn);
     const stage=node('div','r2-stage r2-world'),canvas=node('canvas');canvas.width=740;canvas.height=430;
-    canvas.setAttribute('aria-label','Żywy świat: przeciągnij statek, by pozostawić ślad ognia');
+    canvas.setAttribute('aria-label','Świat: przeciągnij kółko kotwicy albo koniec strzałki kierunku; poza uchwytami przeciągniesz statek');
     stage.append(canvas);main.append(stage);
-    root.append(node('div','r2-note','To samo źródło steruje istniejącymi i nowymi cząstkami. Zmień piksele w drugim oknie, nie zatrzymując świata.'));
+    root.append(node('div','r2-note','Przeciągnij pomarańczową kotwicę lub niebieski koniec strzałki. Jeden gest = jedna odwracalna zmiana. Tryb źródła dotyczy nowych emisji; istniejące zachowują własną semantykę.'));
     box.append(root);
-    let doc=H.get(),cachedRev=-1,images=[],disposed=false,dragging=false;
-    const redrawSource=s=>{doc=s.document;warningEl.textContent=s.warning;};
+    let doc=H.get(),disposed=false,dragging=null;
+    const sourceVersions=new Map();
+    function rememberSource(d){
+      doc=d;
+      if(!sourceVersions.has(d.revision)){
+        const stable=M.clone(d);
+        sourceVersions.set(stable.revision,{doc:stable,images:frameCanvases(stable)});
+      }
+      sim.setSourceRevision(d.revision);
+    }
+    function redrawSource(s){rememberSource(s.document);warningEl.textContent=s.warning;}
     const unsubSource=subscribe(redrawSource);
     const g=canvas.getContext('2d');
-    function frames(){
-      if(cachedRev!==doc.revision){images=frameCanvases(doc);cachedRev=doc.revision;}
+    function pruneSources(s){
+      const keep=new Set([doc.revision]);
+      for(const p of s.particles)if(Number.isSafeInteger(p.sourceRevision))keep.add(p.sourceRevision);
+      for(const revision of sourceVersions.keys())if(!keep.has(revision))sourceVersions.delete(revision);
     }
     function render(s){
       if(disposed)return;
-      frames();
+      if(!sourceVersions.has(doc.revision))rememberSource(doc);
       const w=canvas.width,h=canvas.height;
       g.fillStyle='#0d1a29';g.fillRect(0,0,w,h);
       g.fillStyle='#1d344a';
       for(let i=0;i<55;i++){const x=(i*193+77)%w,y=(i*89+37)%h;g.fillRect(x,y,2,2);}
       const spriteW=39,spriteH=52;
       for(const p of s.particles){
-        const sourceIndex=M.frameAt(doc,p.age);
+        const revision=Number.isSafeInteger(p.sourceRevision)?p.sourceRevision:doc.revision;
+        const source=sourceVersions.get(revision)||sourceVersions.get(doc.revision);
+        if(!source)continue;
+        const sourceIndex=M.frameAt(source.doc,p.age);
         g.globalAlpha=Math.max(.04,(1850-p.age)/1850)*.78;
-        g.drawImage(images[sourceIndex],p.x*w-spriteW/2,p.y*h,spriteW,spriteH);
+        g.drawImage(source.images[sourceIndex],p.x*w-spriteW/2,p.y*h,spriteW,spriteH);
       }
       g.globalAlpha=1;
       const x=s.ship.x*w,y=s.ship.y*h;
@@ -310,29 +336,103 @@
       g.beginPath();g.moveTo(x,y-25);g.lineTo(x+16,y+22);g.lineTo(x-16,y+22);g.closePath();g.fill();
       g.fillStyle='#2a5376';g.fillRect(x-5,y-7,10,16);
       g.fillStyle='#ebf6fa';g.fillRect(x-3,y-11,6,7);
-      status.textContent=(s.paused?'PAUZA · ':'ŻYJE · ')+'t='+(s.timeMs/1000).toFixed(1)+' s · cząstki '+s.particles.length+' · źródło r'+doc.revision;
+      const ax=(s.ship.x+s.emitter.offset.x)*w;
+      const ay=(s.ship.y+s.emitter.offset.y)*h;
+      const tipX=ax+s.emitter.direction.x*72;
+      const tipY=ay+s.emitter.direction.y*72;
+      g.save();
+      g.lineWidth=4;
+      g.strokeStyle='#72d5ed';
+      g.fillStyle='#72d5ed';
+      g.beginPath();g.moveTo(ax,ay);g.lineTo(tipX,tipY);g.stroke();
+      const angle=Math.atan2(tipY-ay,tipX-ax);
+      g.beginPath();
+      g.moveTo(tipX,tipY);
+      g.lineTo(tipX-13*Math.cos(angle-.48),tipY-13*Math.sin(angle-.48));
+      g.lineTo(tipX-13*Math.cos(angle+.48),tipY-13*Math.sin(angle+.48));
+      g.closePath();g.fill();
+      g.beginPath();g.arc(ax,ay,10,0,Math.PI*2);
+      g.fillStyle='rgba(255,174,94,.22)';g.fill();
+      g.lineWidth=3;g.strokeStyle='#ffae5e';g.stroke();
+      g.fillStyle='#ffe1bd';g.font='12px sans-serif';g.fillText('KOTWICA',ax+13,ay-12);
+      g.restore();
+      status.textContent=(s.paused?'PAUZA · ':'ŻYJE · ')+'t='+(s.timeMs/1000).toFixed(1)+' s · cząstki '+s.particles.length+' · '+(s.bindingMode==='live'?'LIVE':'SNAPSHOT');
       root.dataset.simMs=String(Math.round(s.timeMs));
       root.dataset.emitted=String(s.created);
       root.dataset.sourceRev=String(doc.revision);
       root.dataset.worldPaused=String(s.paused);
+      root.dataset.bindingMode=s.bindingMode;
+      root.dataset.snapshotParticles=String(s.particles.filter(p=>Number.isSafeInteger(p.sourceRevision)).length);
+      root.dataset.liveParticles=String(s.particles.filter(p=>p.sourceRevision===null).length);
+      root.dataset.emitterAnchorX=String(s.ship.x+s.emitter.offset.x);
+      root.dataset.emitterAnchorY=String(s.ship.y+s.emitter.offset.y);
+      root.dataset.emitterOffsetX=String(s.emitter.offset.x);
+      root.dataset.emitterOffsetY=String(s.emitter.offset.y);
+      root.dataset.emitterDirectionX=String(s.emitter.direction.x);
+      root.dataset.emitterDirectionY=String(s.emitter.direction.y);
+      root.dataset.emitterHistoryUndo=String(s.emitterHistory.canUndo);
+      root.dataset.emitterHistoryRedo=String(s.emitterHistory.canRedo);
       pauseBtn.textContent=s.paused?'Wznów świat':'Pauza świata';
       autoBtn.textContent=s.auto?'Steruj ręcznie':'Ruch automatyczny';
+      undoEmitterBtn.disabled=!s.emitterHistory.canUndo;
+      redoEmitterBtn.disabled=!s.emitterHistory.canRedo;
+      bindingMode.value=s.bindingMode;
+      pruneSources(s);
     }
     const unsubWorld=watch(render);
-    function move(e){
+    function pointer(e){
       const b=canvas.getBoundingClientRect();
-      if(!b.width||!b.height)return;
-      const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
-      sim.move(x,y);autoBtn.textContent='Ruch automatyczny';
+      if(!b.width||!b.height)return null;
+      return {x:(e.clientX-b.left)/b.width*canvas.width,y:(e.clientY-b.top)/b.height*canvas.height};
+    }
+    function hitHandle(p,s){
+      const ax=(s.ship.x+s.emitter.offset.x)*canvas.width;
+      const ay=(s.ship.y+s.emitter.offset.y)*canvas.height;
+      const tx=ax+s.emitter.direction.x*72;
+      const ty=ay+s.emitter.direction.y*72;
+      if(Math.hypot(p.x-ax,p.y-ay)<=16)return 'anchor';
+      if(Math.hypot(p.x-tx,p.y-ty)<=16)return 'direction';
+      return null;
+    }
+    function applyPointer(e){
+      const p=pointer(e);if(!p)return;
+      const s=sim.snap();
+      if(dragging==='ship'){sim.move(p.x/canvas.width,p.y/canvas.height);return;}
+      if(dragging==='anchor'){
+        sim.updateEmitterGesture({offset:{x:p.x/canvas.width-s.ship.x,y:p.y/canvas.height-s.ship.y}});
+        return;
+      }
+      if(dragging==='direction'){
+        const ax=(s.ship.x+s.emitter.offset.x)*canvas.width;
+        const ay=(s.ship.y+s.emitter.offset.y)*canvas.height;
+        sim.updateEmitterGesture({direction:{x:p.x-ax,y:p.y-ay}});
+      }
     }
     canvas.addEventListener('pointerdown',e=>{
       if(e.button!==0)return;
-      e.preventDefault();dragging=true;canvas.setPointerCapture(e.pointerId);move(e);
+      const p=pointer(e);if(!p)return;
+      const s=sim.snap(),handle=hitHandle(p,s);
+      e.preventDefault();canvas.setPointerCapture(e.pointerId);
+      if(handle){
+        sim.auto(false);
+        sim.beginEmitterGesture();
+        dragging=handle;
+      }else{
+        dragging='ship';
+        sim.move(p.x/canvas.width,p.y/canvas.height);
+      }
+      applyPointer(e);
     });
-    canvas.addEventListener('pointermove',e=>{if(dragging)move(e);});
-    canvas.addEventListener('pointerup',()=>{dragging=false;});
-    canvas.addEventListener('pointercancel',()=>{dragging=false;});
-    ctx.onDispose(()=>{disposed=true;unsubSource();unsubWorld();dragging=false;});
+    canvas.addEventListener('pointermove',e=>{if(dragging)applyPointer(e);});
+    canvas.addEventListener('pointerup',()=>{
+      if(dragging==='anchor'||dragging==='direction')sim.commitEmitterGesture();
+      dragging=null;
+    });
+    canvas.addEventListener('pointercancel',()=>{
+      if(dragging==='anchor'||dragging==='direction')sim.cancelEmitterGesture();
+      dragging=null;
+    });
+    ctx.onDispose(()=>{disposed=true;unsubSource();unsubWorld();if(dragging==='anchor'||dragging==='direction')sim.cancelEmitterGesture();dragging=null;});
   }
   API.type('studio-r2-source',{group:'studio',name:'Studio R2 — źródło',desc:'Ręcznie edytuj klatki i obserwuj ich żywe zastosowanie.',glyph:'t_wybor',fill:true,noZoom:true,sized:false,render:sourceView});
   API.type('studio-r2-world',{group:'studio',name:'Studio R2 — świat',desc:'Żywy ruch i cząstki z tego samego dokumentu, bez resetu przy edycji.',glyph:'t_wybor',fill:true,noZoom:true,sized:false,render:worldView});
