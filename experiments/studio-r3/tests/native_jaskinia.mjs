@@ -97,7 +97,7 @@ try{
   await waitFor(({x,y})=>Math.abs(Number(document.querySelector('[data-studio-r2="world"]')?.dataset.emitterDirectionX)-x)<1e-6&&Math.abs(Number(document.querySelector('[data-studio-r2="world"]')?.dataset.emitterDirectionY)-y)<1e-6,{x:dx,y:dy});
   // Snapshot-at-emission pins only source identity. Editing the image must not change existing snapshot particles.
   await world.getByRole('button',{name:'Wznów świat'}).click();
-  await waitFor(()=>Number(document.querySelector('[data-studio-r2="world"]')?.dataset.simMs)>pausedBeforeGesture);
+  await waitFor(({time})=>Number(document.querySelector('[data-studio-r2="world"]')?.dataset.simMs)>time,{time:pausedBeforeGesture});
   await world.getByRole('button',{name:'Wyczyść ślad'}).click();
   const binding=world.getByLabel('Zachowanie istniejących emisji');
   await binding.selectOption('snapshot');
