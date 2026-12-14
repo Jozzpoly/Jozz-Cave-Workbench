@@ -296,7 +296,7 @@
     const stage=node('div','r2-stage r2-world'),canvas=node('canvas');canvas.width=740;canvas.height=430;
     canvas.setAttribute('aria-label','Żywy świat: przeciągnij kółko kotwicy albo koniec strzałki kierunku; poza uchwytami przeciągniesz statek');
     stage.append(canvas);main.append(stage);
-    root.append(node('div','r2-note','Przeciągnij pomarańczową kotwicę lub niebieski koniec strzałki. Jeden gest = jedna odwracalna zmiana. Tryb źródła dotyczy nowych emisji; istniejące zachowują własną semantykę.'));
+    root.append(node('div','r2-note','Przeciągnij pomarańczową kotwicę lub niebieski koniec strzałki. Jeden gest = jedna odwracalna zmiana. Podczas gestu stabilizuje się tylko obiekt odniesienia; zegar i cząstki świata nadal żyją.'));
     box.append(root);
     let doc=H.get(),disposed=false,dragging=null;
     function rememberSource(d){
@@ -357,7 +357,7 @@
       g.lineWidth=3;g.strokeStyle='#ffae5e';g.stroke();
       g.fillStyle='#ffe1bd';g.font='12px sans-serif';g.fillText('KOTWICA',ax+13,ay-12);
       g.restore();
-      status.textContent=(s.paused?'PAUZA · ':'ŻYJE · ')+'t='+(s.timeMs/1000).toFixed(1)+' s · cząstki '+s.particles.length+' · '+(s.bindingMode==='live'?'LIVE':'SNAPSHOT');
+      status.textContent=(s.emitterHistory.editing?'EDYCJA RELACJI · OBIEKT STABILNY · ':'')+(s.paused?'PAUZA · ':'ŻYJE · ')+'t='+(s.timeMs/1000).toFixed(1)+' s · cząstki '+s.particles.length+' · '+(s.bindingMode==='live'?'LIVE':'SNAPSHOT');
       root.dataset.simMs=String(Math.round(s.timeMs));
       root.dataset.emitted=String(s.created);
       root.dataset.sourceRev=String(doc.revision);
