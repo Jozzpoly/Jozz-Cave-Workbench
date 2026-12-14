@@ -47,6 +47,7 @@ try{
   const anchorY=Number(await world.getAttribute('data-emitter-anchor-y'));
   const directionX=Number(await world.getAttribute('data-emitter-direction-x'));
   const directionY=Number(await world.getAttribute('data-emitter-direction-y'));
+  const autoBefore=await world.getAttribute('data-world-auto');
   const anchor=screenPoint(anchorX,anchorY);
   const anchorTarget={x:anchor.x+52,y:anchor.y-18};
   await page.mouse.move(anchor.x,anchor.y);await page.mouse.down();
@@ -57,6 +58,7 @@ try{
   assert(movedOffsetX>offsetX+.035,'dragging the anchor did not change its local X offset');
   assert(movedOffsetY<offsetY-.005,'dragging the anchor did not change its local Y offset');
   assert.equal(await world.getAttribute('data-emitter-history-undo'),'true','one completed pointer gesture must create one undo unit');
+  assert.equal(await world.getAttribute('data-world-auto'),autoBefore,'editing emitter relation must not take over ship control');
   await world.getByRole('button',{name:'Cofnij gest'}).click();
   await waitFor(({x,y})=>Math.abs(Number(document.querySelector('[data-studio-r2="world"]')?.dataset.emitterOffsetX)-x)<1e-6&&Math.abs(Number(document.querySelector('[data-studio-r2="world"]')?.dataset.emitterOffsetY)-y)<1e-6,{x:offsetX,y:offsetY});
   await world.getByRole('button',{name:'Ponów gest'}).click();
