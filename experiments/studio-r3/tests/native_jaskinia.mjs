@@ -48,6 +48,10 @@ try{
   const directionX=Number(await world.getAttribute('data-emitter-direction-x'));
   const directionY=Number(await world.getAttribute('data-emitter-direction-y'));
   const autoBefore=await world.getAttribute('data-world-auto');
+  // Freeze the moving reference frame while authoring the local emitter offset; this does not change auto mode.
+  await world.getByRole('button',{name:'Pauza świata'}).click();
+  await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.worldPaused==='true');
+  const pausedBeforeGesture=Number(await world.getAttribute('data-sim-ms'));
   const anchor=screenPoint(anchorX,anchorY);
   const anchorHit=await page.evaluate(({x,y})=>{
     const canvas=[...document.querySelectorAll('canvas')].find(el=>el.getAttribute('aria-label')?.startsWith('Żywy świat:'));
@@ -62,9 +66,11 @@ try{
   const editingAfterDown=await world.getAttribute('data-emitter-editing');
   assert.equal(editingAfterDown,'true','pointerdown did not start an emitter gesture: '+JSON.stringify({anchor,anchorHit,emitter:{x:anchorX,y:anchorY},offset:{x:offsetX,y:offsetY}}));
   await page.mouse.move(anchorTarget.x,anchorTarget.y,{steps:8});await page.mouse.up();
+  await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterHistoryUndo==='true');
   await waitFor(({x})=>Math.abs(Number(document.querySelector('[data-studio-r2="world"]')?.dataset.emitterOffsetX)-x)>.035,{x:offsetX});
   const movedOffsetX=Number(await world.getAttribute('data-emitter-offset-x'));
   const movedOffsetY=Number(await world.getAttribute('data-emitter-offset-y'));
+  assert.equal(Number(await world.getAttribute('data-sim-ms')),pausedBeforeGesture,'authoring the anchor must not advance the paused world clock');
   assert(movedOffsetX>offsetX+.035,'dragging the anchor did not change its local X offset');
   assert(movedOffsetY<offsetY-.005,'dragging the anchor did not change its local Y offset');
   assert.equal(await world.getAttribute('data-emitter-history-undo'),'true','one completed pointer gesture must create one undo unit');
@@ -82,6 +88,7 @@ try{
   const tipTarget={x:tip.x+58,y:tip.y-44};
   await page.mouse.move(tip.x,tip.y);await page.mouse.down();
   await page.mouse.move(tipTarget.x,tipTarget.y,{steps:8});await page.mouse.up();
+  await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterHistoryUndo==='true');
   await waitFor(()=>Number(document.querySelector('[data-studio-r2="world"]')?.dataset.emitterDirectionX)>.55);
   const aimedX=Number(await world.getAttribute('data-emitter-direction-x'));
   const aimedY=Number(await world.getAttribute('data-emitter-direction-y'));
@@ -89,6 +96,8 @@ try{
   await world.getByRole('button',{name:'Cofnij gest'}).click();
   await waitFor(({x,y})=>Math.abs(Number(document.querySelector('[data-studio-r2="world"]')?.dataset.emitterDirectionX)-x)<1e-6&&Math.abs(Number(document.querySelector('[data-studio-r2="world"]')?.dataset.emitterDirectionY)-y)<1e-6,{x:dx,y:dy});
   // Snapshot-at-emission pins only source identity. Editing the image must not change existing snapshot particles.
+  await world.getByRole('button',{name:'Wznów świat'}).click();
+  await waitFor(()=>Number(document.querySelector('[data-studio-r2="world"]')?.dataset.simMs)>pausedBeforeGesture);
   await world.getByRole('button',{name:'Wyczyść ślad'}).click();
   const binding=world.getByLabel('Zachowanie istniejących emisji');
   await binding.selectOption('snapshot');
