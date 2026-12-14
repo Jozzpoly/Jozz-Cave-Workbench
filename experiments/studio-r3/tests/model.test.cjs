@@ -51,7 +51,9 @@ assert.equal(world.cancelEmitterGesture(),true);
 assert.deepEqual(JSON.parse(JSON.stringify(world.snap().emitter)),beforeCancel,'cancel restores the entire gesture');
 assert.equal(world.snap().emitterHistory.canRedo,false,'a cancelled gesture must not create redo');
 
+world.beginEmitterGesture();
 assert.throws(()=>world.updateEmitterGesture({direction:{x:0,y:0}}),/zerowy/);
+world.cancelEmitterGesture();
 assert.throws(()=>world.setBindingMode('blend'),/tryb/);
 assert.throws(()=>world.setSourceRevision(-1),/rewizja/);
 
