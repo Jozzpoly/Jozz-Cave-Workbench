@@ -154,7 +154,8 @@ const StudioR2Model = (() => {
       if(!dt)return;
       t+=dt;
       // Stabilize only the authored reference while a relation gesture is active; world time and particles keep evolving.
-      if(auto&&!gestureBefore){motionTime+=dt;ship={x:.5+.28*Math.sin(motionTime/940),y:.25+.055*Math.sin(motionTime/610)};}
+      if(!gestureBefore)motionTime+=dt;
+      if(auto&&!gestureBefore)ship={x:.5+.28*Math.sin(motionTime/940),y:.25+.055*Math.sin(motionTime/610)};
       for(const p of particles){p.age+=dt;p.x+=p.vx*dt/1000;p.y+=p.vy*dt/1000;}
       particles=particles.filter(p=>p.age<1850&&p.y<1.3&&p.x>-.4&&p.x<1.4);
       accum+=dt;
