@@ -85,10 +85,68 @@ const StudioR2Model = (() => {
   function world() {
     let t=0, paused=false, auto=true, ship={x:.5,y:.27}, accum=0, created=0;
     let particles=[];
+    let emitter={offset:{x:0,y:.06},direction:{x:0,y:1}};
+    let bindingMode='live',sourceRevision=0;
+    let gestureBefore=null,emitterPast=[],emitterFuture=[];
+    const copyEmitter=e=>({offset:{x:e.offset.x,y:e.offset.y},direction:{x:e.direction.x,y:e.direction.y}});
+    const equalEmitter=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    const bounded=(v,min,max)=>Math.min(max,Math.max(min,v));
     function move(x,y) {
       if(!Number.isFinite(x)||!Number.isFinite(y))throw Error('Niepoprawna pozycja');
-      ship={x:Math.min(.95,Math.max(.05,x)),y:Math.min(.85,Math.max(.08,y))};
+      ship={x:bounded(x,.05,.95),y:bounded(y,.08,.85)};
       auto=false;
+    }
+    function beginEmitterGesture() {
+      if(gestureBefore)return false;
+      gestureBefore=copyEmitter(emitter);
+      return true;
+    }
+    function updateEmitterGesture(patch={}) {
+      if(!gestureBefore)return false;
+      if(patch.offset!==undefined) {
+        const p=patch.offset;
+        if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))throw Error('Niepoprawna kotwica emitera');
+        emitter.offset={x:bounded(p.x,-.45,.45),y:bounded(p.y,-.45,.45)};
+      }
+      if(patch.direction!==undefined) {
+        const p=patch.direction;
+        if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))throw Error('Niepoprawny kierunek emitera');
+        const length=Math.hypot(p.x,p.y);
+        if(length<.0001)throw Error('Kierunek emitera nie może być zerowy');
+        emitter.direction={x:p.x/length,y:p.y/length};
+      }
+      return true;
+    }
+    function commitEmitterGesture() {
+      if(!gestureBefore)return false;
+      const before=gestureBefore;gestureBefore=null;
+      if(equalEmitter(before,emitter))return false;
+      emitterPast.push(before);if(emitterPast.length>70)emitterPast.shift();
+      emitterFuture=[];
+      return true;
+    }
+    function cancelEmitterGesture() {
+      if(!gestureBefore)return false;
+      emitter=gestureBefore;gestureBefore=null;return true;
+    }
+    function undoEmitter() {
+      if(gestureBefore)cancelEmitterGesture();
+      if(!emitterPast.length)return false;
+      emitterFuture.push(copyEmitter(emitter));
+      emitter=emitterPast.pop();return true;
+    }
+    function redoEmitter() {
+      if(gestureBefore||!emitterFuture.length)return false;
+      emitterPast.push(copyEmitter(emitter));
+      emitter=emitterFuture.pop();return true;
+    }
+    function setBindingMode(mode) {
+      if(mode!=='live'&&mode!=='snapshot')throw Error('Nieznany tryb wiązania źródła');
+      bindingMode=mode;
+    }
+    function setSourceRevision(revision) {
+      if(!Number.isSafeInteger(revision)||revision<0)throw Error('Niepoprawna rewizja źródła');
+      sourceRevision=revision;
     }
     function tick(dtMs) {
       if(paused)return;
@@ -97,19 +155,45 @@ const StudioR2Model = (() => {
       t+=dt;
       if(auto)ship={x:.5+.28*Math.sin(t/940),y:.25+.055*Math.sin(t/610)};
       for(const p of particles){p.age+=dt;p.x+=p.vx*dt/1000;p.y+=p.vy*dt/1000;}
-      particles=particles.filter(p=>p.age<1850 && p.y<1.3 && p.x>-.4 && p.x<1.4);
+      particles=particles.filter(p=>p.age<1850&&p.y<1.3&&p.x>-.4&&p.x<1.4);
       accum+=dt;
       while(accum>=76) {
-        accum-=76;const id=++created;
-        particles.push({id,x:ship.x,y:ship.y+.06,vx:Math.sin(id*1.73)*.06,vy:.16+(id%5)*.014,age:0});
+        accum-=76;
+        const id=++created;
+        const direction=emitter.direction;
+        const spread=Math.sin(id*1.73)*.03;
+        const speed=.16+(id%5)*.014;
+        particles.push({
+          id,
+          x:ship.x+emitter.offset.x,
+          y:ship.y+emitter.offset.y,
+          vx:direction.x*speed-direction.y*spread,
+          vy:direction.y*speed+direction.x*spread,
+          age:0,
+          sourceRevision:bindingMode==='snapshot'?sourceRevision:null
+        });
       }
-      if(particles.length>90) particles.splice(0,particles.length-90);
+      if(particles.length>90)particles.splice(0,particles.length-90);
     }
     function snap() {
-      return {timeMs:t,paused,auto,created,ship:{...ship},particles:particles.map(p=>({...p}))};
+      return {
+        timeMs:t,paused,auto,created,
+        ship:{...ship},
+        emitter:copyEmitter(emitter),
+        emitterHistory:{canUndo:emitterPast.length>0,canRedo:emitterFuture.length>0,editing:!!gestureBefore},
+        bindingMode,sourceRevision,
+        particles:particles.map(p=>({...p}))
+      };
     }
-    return {tick,snap,move,pause(v){paused=!!v;},auto(v){auto=!!v;},
-      clear(){particles=[];accum=0;},get paused(){return paused;}};
+    return {
+      tick,snap,move,
+      pause(v){paused=!!v;},
+      auto(v){auto=!!v;},
+      clear(){particles=[];accum=0;},
+      beginEmitterGesture,updateEmitterGesture,commitEmitterGesture,cancelEmitterGesture,undoEmitter,redoEmitter,
+      setBindingMode,setSourceRevision,
+      get paused(){return paused;}
+    };
   }
   return Object.freeze({W,H,FORMAT,PALETTE,sample,valid,clone,edit,duration,sequenceMs,frameAt,history,world});
 })();
