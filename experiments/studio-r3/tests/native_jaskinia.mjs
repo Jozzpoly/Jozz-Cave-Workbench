@@ -107,6 +107,17 @@ try{
   assert.equal(afterSnapshotBitmap,beforeSnapshotBitmap,'snapshot-at-emission particles changed after their source was edited');
   assert.equal(Number(await world.getAttribute('data-sim-ms')),pausedAt,'editing source did not advance paused world time');
 
+  // Closing a viewport must not discard the old source revision needed by snapshot particles.
+  await worldShell.locator('button.b-x').click({force:true});
+  await waitFor(()=>!document.querySelector('[data-studio-r2="world"]'));
+  await source.getByRole('button',{name:'Otwórz żywy świat'}).click({force:true});
+  await world.waitFor({state:'visible'});
+  await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.worldPaused==='true');
+  const reopenedBitmap=await canvas.evaluate(c=>c.toDataURL('image/png'));
+  assert.equal(reopenedBitmap,afterSnapshotBitmap,'reopening a world view lost snapshot source revisions');
+  assert.equal(Number(await world.getAttribute('data-snapshot-particles')),snapshotCount,'reopening changed snapshot particle identities');
+  assert.equal(Number(await world.getAttribute('data-sim-ms')),pausedAt,'reopening changed paused world time');
+
   // Live binding is the other explicit interpretation: future emissions follow the revised source.
   await activate(worldShell);
   await binding.selectOption('live');
