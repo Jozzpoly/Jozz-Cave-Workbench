@@ -374,6 +374,7 @@
       root.dataset.emitterDirectionY=String(s.emitter.direction.y);
       root.dataset.emitterHistoryUndo=String(s.emitterHistory.canUndo);
       root.dataset.emitterHistoryRedo=String(s.emitterHistory.canRedo);
+      root.dataset.emitterEditing=String(s.emitterHistory.editing);
       pauseBtn.textContent=s.paused?'Wznów świat':'Pauza świata';
       autoBtn.textContent=s.auto?'Steruj ręcznie':'Ruch automatyczny';
       undoEmitterBtn.disabled=!s.emitterHistory.canUndo;
