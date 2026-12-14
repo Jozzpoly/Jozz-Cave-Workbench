@@ -108,6 +108,7 @@ try{
   assert.equal(Number(await world.getAttribute('data-sim-ms')),pausedAt,'editing source did not advance paused world time');
 
   // Live binding is the other explicit interpretation: future emissions follow the revised source.
+  await activate(worldShell);
   await binding.selectOption('live');
   await world.getByRole('button',{name:'Wznów świat'}).click();
   await waitFor(()=>Number(document.querySelector('[data-studio-r2="world"]')?.dataset.liveParticles)>=5);
