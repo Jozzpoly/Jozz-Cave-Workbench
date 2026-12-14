@@ -83,7 +83,7 @@ const StudioR2Model = (() => {
   }
   // This state is deliberately separate from the authored pixels and from the viewport.
   function world() {
-    let t=0, paused=false, auto=true, ship={x:.5,y:.27}, accum=0, created=0;
+    let t=0, motionTime=0, paused=false, auto=true, ship={x:.5,y:.27}, accum=0, created=0;
     let particles=[];
     let emitter={offset:{x:0,y:.06},direction:{x:0,y:1}};
     let bindingMode='live',sourceRevision=0;
@@ -153,7 +153,8 @@ const StudioR2Model = (() => {
       const dt=Math.min(100,Math.max(0,Number(dtMs)||0));
       if(!dt)return;
       t+=dt;
-      if(auto)ship={x:.5+.28*Math.sin(t/940),y:.25+.055*Math.sin(t/610)};
+      // Stabilize only the authored reference while a relation gesture is active; world time and particles keep evolving.
+      if(auto&&!gestureBefore){motionTime+=dt;ship={x:.5+.28*Math.sin(motionTime/940),y:.25+.055*Math.sin(motionTime/610)};}
       for(const p of particles){p.age+=dt;p.x+=p.vx*dt/1000;p.y+=p.vy*dt/1000;}
       particles=particles.filter(p=>p.age<1850&&p.y<1.3&&p.x>-.4&&p.x<1.4);
       accum+=dt;
