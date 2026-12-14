@@ -49,8 +49,18 @@ try{
   const directionY=Number(await world.getAttribute('data-emitter-direction-y'));
   const autoBefore=await world.getAttribute('data-world-auto');
   const anchor=screenPoint(anchorX,anchorY);
+  const anchorHit=await page.evaluate(({x,y})=>{
+    const canvas=[...document.querySelectorAll('canvas')].find(el=>el.getAttribute('aria-label')?.startsWith('Żywy świat:'));
+    const target=document.elementFromPoint(x,y);
+    const rect=canvas?.getBoundingClientRect();
+    return {insideCanvas:!!canvas&&(target===canvas||canvas.contains(target)),target:target?`${target.tagName}.${String(target.className||'').slice(0,80)}`:null,rect:rect?{x:rect.x,y:rect.y,width:rect.width,height:rect.height}:null};
+  },anchor);
+  assert(anchorHit.insideCanvas,'emitter handle coordinate was covered or outside canvas: '+JSON.stringify(anchorHit));
   const anchorTarget={x:anchor.x+52,y:anchor.y-18};
   await page.mouse.move(anchor.x,anchor.y);await page.mouse.down();
+  await page.waitForTimeout(80);
+  const editingAfterDown=await world.getAttribute('data-emitter-editing');
+  assert.equal(editingAfterDown,'true','pointerdown did not start an emitter gesture: '+JSON.stringify({anchor,anchorHit,emitter:{x:anchorX,y:anchorY},offset:{x:offsetX,y:offsetY}}));
   await page.mouse.move(anchorTarget.x,anchorTarget.y,{steps:8});await page.mouse.up();
   await waitFor(({x})=>Math.abs(Number(document.querySelector('[data-studio-r2="world"]')?.dataset.emitterOffsetX)-x)>.035,{x:offsetX});
   const movedOffsetX=Number(await world.getAttribute('data-emitter-offset-x'));
