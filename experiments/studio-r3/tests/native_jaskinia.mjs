@@ -84,6 +84,7 @@ try{
   await world.getByRole('button',{name:'Pauza świata'}).click();
   await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.worldPaused==='true');
   const beforeSnapshotBitmap=await canvas.evaluate(c=>c.toDataURL('image/png'));
+  const pausedAt=Number(await world.getAttribute('data-sim-ms'));
   const snapshotCount=Number(await world.getAttribute('data-snapshot-particles'));
   assert(snapshotCount>=5,'snapshot mode did not tag emitted particles with a source revision');
   assert.equal(Number(await world.getAttribute('data-live-particles')),0,'particles emitted in snapshot mode must not be live-bound');
@@ -104,7 +105,7 @@ try{
   assert.equal(Number(await world.getAttribute('data-snapshot-particles')),snapshotCount,'source edit changed the snapshot particle population');
   const afterSnapshotBitmap=await canvas.evaluate(c=>c.toDataURL('image/png'));
   assert.equal(afterSnapshotBitmap,beforeSnapshotBitmap,'snapshot-at-emission particles changed after their source was edited');
-  assert.equal(Number(await world.getAttribute('data-sim-ms')),Number(await world.getAttribute('data-sim-ms')),'paused world time remains finite');
+  assert.equal(Number(await world.getAttribute('data-sim-ms')),pausedAt,'editing source did not advance paused world time');
 
   // Live binding is the other explicit interpretation: future emissions follow the revised source.
   await binding.selectOption('live');
