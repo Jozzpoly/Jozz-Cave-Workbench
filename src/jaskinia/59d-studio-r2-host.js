@@ -362,6 +362,7 @@
       root.dataset.emitted=String(s.created);
       root.dataset.sourceRev=String(doc.revision);
       root.dataset.worldPaused=String(s.paused);
+      root.dataset.worldAuto=String(s.auto);
       root.dataset.bindingMode=s.bindingMode;
       root.dataset.snapshotParticles=String(s.particles.filter(p=>Number.isSafeInteger(p.sourceRevision)).length);
       root.dataset.liveParticles=String(s.particles.filter(p=>p.sourceRevision===null).length);
@@ -415,7 +416,7 @@
       const s=sim.snap(),handle=hitHandle(p,s);
       e.preventDefault();canvas.setPointerCapture(e.pointerId);
       if(handle){
-        sim.auto(false);
+        // Editing an emitter's relation must not silently take control away from the ship.
         sim.beginEmitterGesture();
         dragging=handle;
       }else{
