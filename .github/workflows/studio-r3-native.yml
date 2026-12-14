@@ -1,0 +1,57 @@
+name: Studio R3 emitter authoring (isolated)
+on:
+  push:
+    branches:
+      - experiment/studio-r3-emitter-authoring-2026-12-14
+    paths:
+      - "experiments/studio-r2/**"
+      - "experiments/studio-r3/**"
+      - "src/jaskinia/59c-studio-r2-model.js"
+      - "src/jaskinia/59d-studio-r2-host.js"
+      - ".github/workflows/studio-r3-native.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: studio-r3-native-\${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Source syntax and model tests
+        run: |
+          node --check src/jaskinia/59c-studio-r2-model.js
+          node --check src/jaskinia/59d-studio-r2-host.js
+          node --check experiments/studio-r3/tests/native_jaskinia.mjs
+          node experiments/studio-r2/tests/model.test.cjs
+          node experiments/studio-r3/tests/model.test.cjs
+      - name: Compile real Jaskinia
+        run: |
+          python3 tools/render.py --app jaskinia
+          python3 tools/render.py --app jaskinia --host web
+      - name: R2 donor regression in native Jaskinia
+        run: node experiments/studio-r2/tests/native_jaskinia.mjs
+      - name: R3 emitter authoring in native Jaskinia
+        run: node experiments/studio-r3/tests/native_jaskinia.mjs
+      - name: Legacy Jaskinia layout and state regressions
+        run: |
+          node tools/jk_test.mjs
+          node tools/jk2_test.mjs
+      - name: Archive CI screenshots (evidence, not deployment)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-r3-native-evidence
+          path: studio-r3-native-*.png
+          if-no-files-found: ignore
+          retention-days: 7
