@@ -9,6 +9,23 @@ vm.runInContext(source,context);
 const M=vm.runInContext('StudioR2Model',context);
 
 const world=M.world();
+
+const referenceWorld=M.world();
+referenceWorld.tick(1000);
+const beforeReferenceGesture=referenceWorld.snap();
+referenceWorld.beginEmitterGesture();
+referenceWorld.tick(304);
+const duringReferenceGesture=referenceWorld.snap();
+assert.equal(duringReferenceGesture.timeMs,beforeReferenceGesture.timeMs+304,'world clock must keep advancing during emitter authoring');
+assert(duringReferenceGesture.created>beforeReferenceGesture.created,'new particles must keep emitting while the reference is stabilized');
+assert.deepEqual(JSON.parse(JSON.stringify(duringReferenceGesture.ship)),JSON.parse(JSON.stringify(beforeReferenceGesture.ship)),'only the moving reference object is stabilized during the gesture');
+referenceWorld.updateEmitterGesture({offset:{x:.12,y:.09}});
+referenceWorld.commitEmitterGesture();
+referenceWorld.tick(100);
+const afterReferenceGesture=referenceWorld.snap();
+assert(afterReferenceGesture.ship.x!==duringReferenceGesture.ship.x||afterReferenceGesture.ship.y!==duringReferenceGesture.ship.y,'automatic reference motion must resume after commit');
+assert(afterReferenceGesture.timeMs>duringReferenceGesture.timeMs,'world clock must continue after commit');
+
 let s=world.snap();
 assert.deepEqual(JSON.parse(JSON.stringify(s.emitter.offset)),{x:0,y:.06});
 assert.deepEqual(JSON.parse(JSON.stringify(s.emitter.direction)),{x:0,y:1});
