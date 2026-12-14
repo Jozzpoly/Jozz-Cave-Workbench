@@ -75,7 +75,7 @@ world.setSourceRevision(9);
 world.tick(76);
 s=world.snap();
 assert.equal(s.particles[2].sourceRevision,null,'live-bound particles do not pin a source revision');
-assert.deepEqual(s.particles.map(p=>p.sourceRevision),[7,8,null]);
+assert.equal(JSON.stringify(s.particles.map(p=>p.sourceRevision)),JSON.stringify([7,8,null]));
 assert.equal(s.bindingMode,'live','changing the mode affects future emissions, not old particles');
 assert.equal(s.sourceRevision,9);
 
