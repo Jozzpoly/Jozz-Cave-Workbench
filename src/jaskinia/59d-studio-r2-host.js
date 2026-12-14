@@ -23,6 +23,8 @@
     }
   }
   const H=M.history(load()), sim=M.world();
+  // Source revisions referenced by snapshot particles outlive any individual world view.
+  const sourceVersions=new Map();
   function state(){return {document:H.get(),history:H.info(),warning};}
   function emit(){const s=state();for(const fn of [...subscribers]){try{fn(s);}catch(e){console.error(e);}}}
   function save() {
@@ -297,7 +299,6 @@
     root.append(node('div','r2-note','Przeciągnij pomarańczową kotwicę lub niebieski koniec strzałki. Jeden gest = jedna odwracalna zmiana. Tryb źródła dotyczy nowych emisji; istniejące zachowują własną semantykę.'));
     box.append(root);
     let doc=H.get(),disposed=false,dragging=null;
-    const sourceVersions=new Map();
     function rememberSource(d){
       doc=d;
       if(!sourceVersions.has(d.revision)){
