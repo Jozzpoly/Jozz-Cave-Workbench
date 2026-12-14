@@ -34,7 +34,7 @@ try{
     const x=header.x+header.width*.5,y=header.y+Math.min(12,header.height*.4);
     await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+300,y+6,{steps:12});await page.mouse.up();
   }
-  const canvas=world.locator('canvas[aria-label^="Świat:"]');
+  const canvas=world.locator('canvas[aria-label^="Żywy świat:"]');
   await canvas.waitFor({state:'visible'});
   const box=await canvas.boundingBox();
   assert(box&&box.width>240,'world canvas is not a usable native view');
