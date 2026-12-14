@@ -51,7 +51,7 @@ try{
   // Stabilize only the moving reference while authoring; the world clock and particles must keep moving.
   const timeBeforeGesture=Number(await world.getAttribute('data-sim-ms'));
   const emittedBeforeGesture=Number(await world.getAttribute('data-emitted'));
-  const shipBeforeGesture={x:anchorX-offsetX,y:anchorY-offsetY};
+
   const anchor=screenPoint(anchorX,anchorY);
   const anchorHit=await page.evaluate(({x,y})=>{
     const canvas=[...document.querySelectorAll('canvas')].find(el=>el.getAttribute('aria-label')?.startsWith('Żywy świat:'));
@@ -62,13 +62,14 @@ try{
   assert(anchorHit.insideCanvas,'emitter handle coordinate was covered or outside canvas: '+JSON.stringify(anchorHit));
   const anchorTarget={x:anchor.x+52,y:anchor.y-18};
   await page.mouse.move(anchor.x,anchor.y);await page.mouse.down();
+  const shipAtPointerDown=await world.evaluate(el=>({x:Number(el.dataset.emitterAnchorX)-Number(el.dataset.emitterOffsetX),y:Number(el.dataset.emitterAnchorY)-Number(el.dataset.emitterOffsetY)}));
   await page.waitForTimeout(220);
   const editingAfterDown=await world.getAttribute('data-emitter-editing');
   assert.equal(editingAfterDown,'true','pointerdown did not start an emitter gesture: '+JSON.stringify({anchor,anchorHit,emitter:{x:anchorX,y:anchorY},offset:{x:offsetX,y:offsetY}}));
   assert(Number(await world.getAttribute('data-sim-ms'))>timeBeforeGesture,'world time must advance during emitter authoring');
   assert(Number(await world.getAttribute('data-emitted'))>emittedBeforeGesture,'particles must continue emitting during emitter authoring');
   const shipDuringGesture={x:Number(await world.getAttribute('data-emitter-anchor-x'))-Number(await world.getAttribute('data-emitter-offset-x')),y:Number(await world.getAttribute('data-emitter-anchor-y'))-Number(await world.getAttribute('data-emitter-offset-y'))};
-  assert(Math.abs(shipDuringGesture.x-shipBeforeGesture.x)<1e-6&&Math.abs(shipDuringGesture.y-shipBeforeGesture.y)<1e-6,'only the reference object should stabilize during the gesture');
+  assert(Math.abs(shipDuringGesture.x-shipAtPointerDown.x)<1e-6&&Math.abs(shipDuringGesture.y-shipAtPointerDown.y)<1e-6,'only the reference object should stabilize during the gesture');
   await page.mouse.move(anchorTarget.x,anchorTarget.y,{steps:8});await page.mouse.up();
   await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterHistoryUndo==='true');
   await waitFor(({x})=>Math.abs(Number(document.querySelector('[data-studio-r2="world"]')?.dataset.emitterOffsetX)-x)>.035,{x:offsetX});
@@ -100,7 +101,7 @@ try{
   await world.getByRole('button',{name:'Cofnij gest'}).click();
   await waitFor(({x,y})=>Math.abs(Number(document.querySelector('[data-studio-r2="world"]')?.dataset.emitterDirectionX)-x)<1e-6&&Math.abs(Number(document.querySelector('[data-studio-r2="world"]')?.dataset.emitterDirectionY)-y)<1e-6,{x:dx,y:dy});
   // Automatic ship motion resumes after the relation gesture without pausing the living world.
-  await waitFor(({x,y})=>{const el=document.querySelector('[data-studio-r2="world"]');const sx=Number(el?.dataset.emitterAnchorX)-Number(el?.dataset.emitterOffsetX);const sy=Number(el?.dataset.emitterAnchorY)-Number(el?.dataset.emitterOffsetY);return Math.abs(sx-x)+Math.abs(sy-y)>.0001;},{x:shipBeforeGesture.x,y:shipBeforeGesture.y});
+  await waitFor(({x,y})=>{const el=document.querySelector('[data-studio-r2="world"]');const sx=Number(el?.dataset.emitterAnchorX)-Number(el?.dataset.emitterOffsetX);const sy=Number(el?.dataset.emitterAnchorY)-Number(el?.dataset.emitterOffsetY);return Math.abs(sx-x)+Math.abs(sy-y)>.0001;},{x:shipAtPointerDown.x,y:shipAtPointerDown.y});
   // Snapshot-at-emission pins only source identity. Editing the image must not change existing snapshot particles.
   await world.getByRole('button',{name:'Wyczyść ślad'}).click();
   const binding=world.getByLabel('Zachowanie istniejących emisji');
