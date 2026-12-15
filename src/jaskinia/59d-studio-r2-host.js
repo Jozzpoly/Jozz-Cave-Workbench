@@ -332,22 +332,41 @@
         fields['direction-x'].value=s.emitter.direction.x.toFixed(3);
         fields['direction-y'].value=s.emitter.direction.y.toFixed(3);
         inspectorValid=true;applyInspector.disabled=false;
+        inspectorStatus.textContent='Bez niezapisanej zmiany.';
+      }else if(inspectorValid){
+        inspectorStatus.textContent='Zmiana robocza — świat nadal żyje.';
       }
-      inspectorStatus.textContent=s.emitterHistory.editing?'Zmiana robocza — świat nadal żyje.':'Bez niezapisanej zmiany.';
     }
     function editInspector(){
-      const values=Object.fromEntries(Object.entries(fields).map(([k,input])=>[k,Number(input.value)]));
-      if(Object.values(values).some(v=>!Number.isFinite(v))){inspectorValid=false;applyInspector.disabled=true;inspectorStatus.textContent='Wpisz cztery poprawne liczby.';return;}
-      if(Math.hypot(values['direction-x'],values['direction-y'])<.0001){inspectorValid=false;applyInspector.disabled=true;inspectorStatus.textContent='Wektor kierunku nie może być zerowy.';return;}
-      inspectorValid=true;applyInspector.disabled=false;
       if(!sim.snap().emitterHistory.editing)sim.beginEmitterGesture();
+      const raw=Object.fromEntries(Object.entries(fields).map(([k,input])=>[k,input.value.trim()]));
+      if(Object.values(raw).some(v=>v==='')){
+        inspectorValid=false;applyInspector.disabled=true;
+        inspectorStatus.textContent='Uzupełnij wszystkie cztery pola.';
+        return;
+      }
+      const values=Object.fromEntries(Object.entries(raw).map(([k,v])=>[k,Number(v)]));
+      if(Object.values(values).some(v=>!Number.isFinite(v))){
+        inspectorValid=false;applyInspector.disabled=true;
+        inspectorStatus.textContent='Wpisz cztery poprawne liczby.';
+        return;
+      }
+      if(Math.hypot(values['direction-x'],values['direction-y'])<.0001){
+        inspectorValid=false;applyInspector.disabled=true;
+        inspectorStatus.textContent='Wektor kierunku nie może być zerowy.';
+        return;
+      }
       try{
         sim.updateEmitterGesture({
           offset:{x:values['offset-x'],y:values['offset-y']},
           direction:{x:values['direction-x'],y:values['direction-y']}
         });
+        inspectorValid=true;applyInspector.disabled=false;
         inspectorStatus.textContent='Podgląd roboczy — zatwierdź albo anuluj.';
-      }catch(e){inspectorStatus.textContent=e.message;}
+      }catch(e){
+        inspectorValid=false;applyInspector.disabled=true;
+        inspectorStatus.textContent=e.message;
+      }
     }
     Object.values(fields).forEach(input=>input.addEventListener('input',editInspector));
     box.append(root);
