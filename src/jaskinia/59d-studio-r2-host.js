@@ -297,6 +297,51 @@
     canvas.setAttribute('aria-label','Żywy świat: przeciągnij kółko kotwicy albo koniec strzałki kierunku; poza uchwytami przeciągniesz statek');
     stage.append(canvas);main.append(stage);
     root.append(node('div','r2-note','Przeciągnij pomarańczową kotwicę lub niebieski koniec strzałki. Jeden gest = jedna odwracalna zmiana. Podczas gestu stabilizuje się tylko obiekt odniesienia; zegar i cząstki świata nadal żyją.'));
+    // R3c compares direct manipulation with an explicit numeric relation inspector.
+    const inspector=node('div','r2-side');
+    inspector.style.minWidth='min(100%, 220px)';
+    inspector.style.padding='8px';
+    inspector.style.border='1px solid rgba(126,165,205,.35)';
+    inspector.style.borderRadius='6px';
+    inspector.append(node('strong',null,'A · Inspektor relacji'));
+    inspector.append(node('span','r2-note','Przesunięcie kotwicy względem obiektu i wektor kierunku. Edycja na żywo; zatwierdź jako jeden gest.'));
+    const fields={};
+    const field=(key,label,step)=>{
+      const wrap=node('label','r2-note',label),input=node('input');
+      input.type='number';input.step=step;input.dataset.r3Inspector=key;
+      input.style.width='100%';input.style.minWidth='0';input.style.font='inherit';
+      input.style.color='inherit';input.style.background='rgba(115,145,180,.12)';
+      input.style.border='1px solid rgba(126,165,205,.42)';input.style.borderRadius='4px';input.style.padding='4px';
+      wrap.append(input);inspector.append(wrap);fields[key]=input;
+    };
+    field('offset-x','Kotwica X', '0.01');field('offset-y','Kotwica Y','0.01');
+    field('direction-x','Kierunek X','0.01');field('direction-y','Kierunek Y','0.01');
+    const inspectorStatus=node('span','r2-note');
+    const applyInspector=button('Zastosuj inspektor',()=>{if(sim.commitEmitterGesture()){render(sim.snap());}else{render(sim.snap());}});
+    const cancelInspector=button('Anuluj edycję',()=>{sim.cancelEmitterGesture();render(sim.snap());});
+    inspector.append(applyInspector,cancelInspector,inspectorStatus);
+    root.insertBefore(inspector,root.lastChild);
+    function syncInspector(s){
+      fields['offset-x'].value=s.emitter.offset.x.toFixed(3);
+      fields['offset-y'].value=s.emitter.offset.y.toFixed(3);
+      fields['direction-x'].value=s.emitter.direction.x.toFixed(3);
+      fields['direction-y'].value=s.emitter.direction.y.toFixed(3);
+      inspectorStatus.textContent=s.emitterHistory.editing?'Zmiana robocza — świat nadal żyje.':'Bez niezapisanej zmiany.';
+    }
+    function editInspector(){
+      const values=Object.fromEntries(Object.entries(fields).map(([k,input])=>[k,Number(input.value)]));
+      if(Object.values(values).some(v=>!Number.isFinite(v))){inspectorStatus.textContent='Wpisz cztery poprawne liczby.';return;}
+      if(Math.hypot(values['direction-x'],values['direction-y'])<.0001){inspectorStatus.textContent='Wektor kierunku nie może być zerowy.';return;}
+      if(!sim.snap().emitterHistory.editing)sim.beginEmitterGesture();
+      try{
+        sim.updateEmitterGesture({
+          offset:{x:values['offset-x'],y:values['offset-y']},
+          direction:{x:values['direction-x'],y:values['direction-y']}
+        });
+        inspectorStatus.textContent='Podgląd roboczy — zatwierdź albo anuluj.';
+      }catch(e){inspectorStatus.textContent=e.message;}
+    }
+    Object.values(fields).forEach(input=>input.addEventListener('input',editInspector));
     box.append(root);
     let doc=H.get(),disposed=false,dragging=null;
     function rememberSource(d){
@@ -379,6 +424,7 @@
       autoBtn.textContent=s.auto?'Steruj ręcznie':'Ruch automatyczny';
       undoEmitterBtn.disabled=!s.emitterHistory.canUndo;
       redoEmitterBtn.disabled=!s.emitterHistory.canRedo;
+      syncInspector(s);
       bindingMode.value=s.bindingMode;
       pruneSources(s);
     }
