@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - experiment/studio-r3-emitter-authoring-2026-12-14
+      - experiment/studio-r3c-inspector-ab-2026-12-15
     paths:
       - "experiments/studio-r2/**"
       - "experiments/studio-r3/**"
