@@ -167,7 +167,7 @@ try{
   await worldShell.first().locator('button.b-x').click({force:true});
   await waitFor(()=>document.querySelectorAll('[data-studio-r2="world"]').length===1);
   const remainingWorld=worldViews.first();
-  await waitFor(()=>remainingWorld.getAttribute('data-emitter-editing').then(v=>v==='false'));
+  await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterEditing==='false');
   const restoredAfterClose=Number(await remainingWorld.getAttribute('data-emitter-offset-x'));
   assert(Math.abs(restoredAfterClose-offsetBeforeClose)<1e-6,'disposing the owning view must cancel its unfinished inspector transaction');
   assert.equal(await remainingWorld.locator('[data-r3-inspector="offset-x"]').isDisabled(),false,'the remaining view must regain inspector ownership');
