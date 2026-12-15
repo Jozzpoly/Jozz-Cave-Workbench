@@ -157,7 +157,8 @@ try{
   const offsetBeforeClose=Number(await world.getAttribute('data-emitter-offset-x'));
   await inspectorX.fill((offsetBeforeClose+.07).toFixed(3));
   await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterEditing==='true');
-  await source.getByRole('button',{name:'Otwórz żywy świat'}).click({force:true});
+  // The host normally reuses a window of the same type; request a fresh second view explicitly.
+  await page.evaluate(()=>window.Jaskinia.ext.open('studio-r2-world',{fresh:true,w:.46,h:.7}));
   await waitFor(()=>document.querySelectorAll('[data-studio-r2="world"]').length===2);
   const worldViews=page.locator('[data-studio-r2="world"]');
   const secondWorld=worldViews.nth(1);
