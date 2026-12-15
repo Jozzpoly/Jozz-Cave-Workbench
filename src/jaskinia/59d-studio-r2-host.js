@@ -322,10 +322,12 @@
     inspector.append(applyInspector,cancelInspector,inspectorStatus);
     root.insertBefore(inspector,root.lastChild);
     function syncInspector(s){
-      fields['offset-x'].value=s.emitter.offset.x.toFixed(3);
-      fields['offset-y'].value=s.emitter.offset.y.toFixed(3);
-      fields['direction-x'].value=s.emitter.direction.x.toFixed(3);
-      fields['direction-y'].value=s.emitter.direction.y.toFixed(3);
+      if(!s.emitterHistory.editing){
+        fields['offset-x'].value=s.emitter.offset.x.toFixed(3);
+        fields['offset-y'].value=s.emitter.offset.y.toFixed(3);
+        fields['direction-x'].value=s.emitter.direction.x.toFixed(3);
+        fields['direction-y'].value=s.emitter.direction.y.toFixed(3);
+      }
       inspectorStatus.textContent=s.emitterHistory.editing?'Zmiana robocza — świat nadal żyje.':'Bez niezapisanej zmiany.';
     }
     function editInspector(){
