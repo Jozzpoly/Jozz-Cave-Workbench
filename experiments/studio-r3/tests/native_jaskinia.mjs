@@ -217,7 +217,13 @@ try{
     closeButtons:await closeTarget.locator('button.b-x').count(),
     windows:windowsBeforeClose
   }));
-  await closeTarget.locator('button.b-x').click({force:true});
+  // This is a lifecycle test, not a pointer-hit test: activate the real shell close control
+  // directly so an overlapping sibling window/menu cannot intercept the mouse coordinate.
+  await closeTarget.evaluate(el=>{
+    const button=el.querySelector('button.b-x');
+    if(!button)throw new Error('world window has no native close control');
+    button.click();
+  });
   await page.waitForTimeout(250);
   const windowsAfterClose=await page.locator('section.win').evaluateAll(els=>els.map(el=>({
     id:el.dataset.id,type:el.dataset.type,title:el.querySelector('.wtype')?.innerText,
