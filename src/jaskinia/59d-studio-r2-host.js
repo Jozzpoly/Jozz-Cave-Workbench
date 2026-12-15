@@ -328,6 +328,7 @@
         fields['offset-y'].value=s.emitter.offset.y.toFixed(3);
         fields['direction-x'].value=s.emitter.direction.x.toFixed(3);
         fields['direction-y'].value=s.emitter.direction.y.toFixed(3);
+        inspectorValid=true;applyInspector.disabled=false;
       }
       inspectorStatus.textContent=s.emitterHistory.editing?'Zmiana robocza — świat nadal żyje.':'Bez niezapisanej zmiany.';
     }
