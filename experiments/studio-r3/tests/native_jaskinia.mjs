@@ -102,6 +102,24 @@ try{
   await waitFor(({x,y})=>Math.abs(Number(document.querySelector('[data-studio-r2="world"]')?.dataset.emitterDirectionX)-x)<1e-6&&Math.abs(Number(document.querySelector('[data-studio-r2="world"]')?.dataset.emitterDirectionY)-y)<1e-6,{x:dx,y:dy});
   // Automatic ship motion resumes after the relation gesture without pausing the living world.
   await waitFor(({x,y})=>{const el=document.querySelector('[data-studio-r2="world"]');const sx=Number(el?.dataset.emitterAnchorX)-Number(el?.dataset.emitterOffsetX);const sy=Number(el?.dataset.emitterAnchorY)-Number(el?.dataset.emitterOffsetY);return Math.abs(sx-x)+Math.abs(sy-y)>.0001;},{x:shipAtPointerDown.x,y:shipAtPointerDown.y});
+
+  // R3c A/B: the numeric inspector edits the same relation while the world remains alive.
+  const inspectorX=world.locator('[data-r3-inspector="offset-x"]');
+  const oldOffsetX=Number(await world.getAttribute('data-emitter-offset-x'));
+  const shipBeforeInspector=await world.evaluate(el=>({x:Number(el.dataset.emitterAnchorX)-Number(el.dataset.emitterOffsetX),y:Number(el.dataset.emitterAnchorY)-Number(el.dataset.emitterOffsetY)}));
+  const inspectorTime=Number(await world.getAttribute('data-sim-ms'));
+  await inspectorX.fill((oldOffsetX+.12).toFixed(3));
+  await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterEditing==='true');
+  await waitFor(()=>Number(document.querySelector('[data-studio-r2="world"]')?.dataset.simMs)>inspectorTime);
+  const shipDuringInspector=await world.evaluate(el=>({x:Number(el.dataset.emitterAnchorX)-Number(el.dataset.emitterOffsetX),y:Number(el.dataset.emitterAnchorY)-Number(el.dataset.emitterOffsetY)}));
+  assert(Math.abs(shipDuringInspector.x-shipBeforeInspector.x)<1e-6&&Math.abs(shipDuringInspector.y-shipBeforeInspector.y)<1e-6,'numeric inspector must stabilize only the reference object');
+  await world.getByRole('button',{name:'Zastosuj inspektor'}).click();
+  await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterEditing==='false');
+  const inspectedOffsetX=Number(await world.getAttribute('data-emitter-offset-x'));
+  assert(Math.abs(inspectedOffsetX-(oldOffsetX+.12))<.002,'numeric inspector did not apply the requested anchor offset');
+  assert.equal(await world.getAttribute('data-emitter-history-undo'),'true','inspector apply must create one undo unit');
+  await world.getByRole('button',{name:'Cofnij gest'}).click();
+  await waitFor(()=>Math.abs(Number(document.querySelector('[data-studio-r2="world"]')?.dataset.emitterOffsetX)-oldOffsetX)<1e-6);
   // Snapshot-at-emission pins only source identity. Editing the image must not change existing snapshot particles.
   await world.getByRole('button',{name:'Wyczyść ślad'}).click();
   const binding=world.getByLabel('Zachowanie istniejących emisji');
@@ -167,7 +185,7 @@ try{
   assert.equal(await world.getAttribute('data-binding-mode'),'live');
   assert.equal(errors.length,0,'Browser errors: '+errors.join(' | '));
   await page.screenshot({path:'studio-r3-native-pass.png',fullPage:true});
-  console.log('PASS Studio R3 native: direct anchor/direction authoring, one-gesture undo, source LIVE vs SNAPSHOT semantics in native Jaskinia');
+  console.log('PASS Studio R3c native: direct handles and numeric inspector, live-world authoring, one-gesture undo, source LIVE vs SNAPSHOT semantics');
 }catch(error){
   try{await page.screenshot({path:'studio-r3-native-failure.png',fullPage:true});}catch{}
   console.error('Studio R3 native FAIL:',String(error),'browser errors:',errors);
