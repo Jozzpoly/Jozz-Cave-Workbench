@@ -26,8 +26,8 @@ try{
   const world=page.locator('[data-studio-r2="world"]');
   await world.waitFor({state:'visible'});
   assert.equal(await world.getAttribute('data-studio-r3'),'emitter-authoring');
-  const sourceShell=page.locator('section.win').filter({has:source});
-  const worldShell=page.locator('section.win').filter({has:world});
+  const sourceShell=page.locator('section.win[data-type="studio-r2-source"]');
+  const worldShell=page.locator('section.win[data-type="studio-r2-world"]');
   // Separate the two native Jaskinia windows enough to keep both canvases independently reachable.
   const header=await worldShell.locator('header.whead').boundingBox();
   if(header){
@@ -159,14 +159,14 @@ try{
   await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterEditing==='true');
   // The host normally reuses a window of the same type; request a fresh second view explicitly.
   await page.evaluate(()=>window.Jaskinia.ext.open('studio-r2-world',{fresh:true,w:.46,h:.7}));
-  await waitFor(()=>document.querySelectorAll('[data-studio-r2="world"]').length===2);
+  await waitFor(()=>document.querySelectorAll('section.win[data-type="studio-r2-world"]').length===2);
   const worldViews=page.locator('[data-studio-r2="world"]');
   const secondWorld=worldViews.nth(1);
   const secondInspectorX=secondWorld.locator('[data-r3-inspector="offset-x"]');
   await secondInspectorX.waitFor({state:'visible'});
   assert.equal(await secondInspectorX.isDisabled(),true,'a second view must not take ownership of another view\'s open transaction');
   await worldShell.first().locator('button.b-x').click({force:true});
-  await waitFor(()=>document.querySelectorAll('[data-studio-r2="world"]').length===1);
+  await waitFor(()=>document.querySelectorAll('section.win[data-type="studio-r2-world"]').length===1);
   const remainingWorld=worldViews.first();
   await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterEditing==='false');
   const restoredAfterClose=Number(await remainingWorld.getAttribute('data-emitter-offset-x'));
@@ -205,8 +205,8 @@ try{
   assert.equal(Number(await world.getAttribute('data-sim-ms')),pausedAt,'editing source did not advance paused world time');
 
   // Closing a viewport must not discard the old source revision needed by snapshot particles.
-  await worldShell.locator('button.b-x').click({force:true});
-  await waitFor(()=>!document.querySelector('[data-studio-r2="world"]'));
+  await worldShell.first().locator('button.b-x').click({force:true});
+  await waitFor(()=>!document.querySelector('section.win[data-type="studio-r2-world"]'));
   await source.getByRole('button',{name:'Otwórz żywy świat'}).click({force:true});
   await world.waitFor({state:'visible'});
   await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.worldPaused==='true');
