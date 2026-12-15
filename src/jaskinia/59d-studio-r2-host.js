@@ -299,7 +299,10 @@
     root.append(node('div','r2-note','Przeciągnij pomarańczową kotwicę lub niebieski koniec strzałki. Jeden gest = jedna odwracalna zmiana. Podczas gestu stabilizuje się tylko obiekt odniesienia; zegar i cząstki świata nadal żyją.'));
     // R3c compares direct manipulation with an explicit numeric relation inspector.
     const inspector=node('div','r2-side');
-    inspector.style.minWidth='min(100%, 220px)';
+    inspector.style.minWidth='190px';
+    inspector.style.maxWidth='220px';
+    inspector.style.flex='0 0 220px';
+    inspector.style.alignSelf='stretch';
     inspector.style.padding='8px';
     inspector.style.border='1px solid rgba(126,165,205,.35)';
     inspector.style.borderRadius='6px';
@@ -321,7 +324,7 @@
     const applyInspector=button('Zastosuj inspektor',()=>{if(!inspectorValid)return;sim.commitEmitterGesture();render(sim.snap());});
     const cancelInspector=button('Anuluj edycję',()=>{sim.cancelEmitterGesture();render(sim.snap());});
     inspector.append(applyInspector,cancelInspector,inspectorStatus);
-    root.insertBefore(inspector,root.lastChild);
+    main.append(inspector);
     function syncInspector(s){
       if(!s.emitterHistory.editing){
         fields['offset-x'].value=s.emitter.offset.x.toFixed(3);
