@@ -153,9 +153,11 @@ try{
   await cancelInspector.click();
   await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterEditing==='false');
 
-  // Closing the view that owns an inspector draft must cancel it for every other view.
+  // Transaction ownership is symmetric: closing a non-owner view must preserve the owner's draft.
   const offsetBeforeClose=Number(await world.getAttribute('data-emitter-offset-x'));
-  await inspectorX.fill((offsetBeforeClose+.07).toFixed(3));
+  const ownerDraftOffset=offsetBeforeClose+.07;
+  const ownerShell=worldShell.first();
+  await inspectorX.fill(ownerDraftOffset.toFixed(3));
   await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterEditing==='true');
   // The host normally reuses a window of the same type; request a fresh second view explicitly.
   await page.evaluate(()=>window.Jaskinia.ext.open('studio-r2-world',{fresh:true,w:.46,h:.7}));
@@ -165,7 +167,31 @@ try{
   const secondInspectorX=secondWorld.locator('[data-r3-inspector="offset-x"]');
   await secondInspectorX.waitFor({state:'visible'});
   assert.equal(await secondInspectorX.isDisabled(),true,'a second view must not take ownership of another view\'s open transaction');
-  await worldShell.first().locator('button.b-x').click({force:true});
+
+  // Dispose the non-owner first. The original owner must keep its draft and retain the Apply/Cancel controls.
+  const nonOwnerShell=worldShell.nth(1);
+  await nonOwnerShell.evaluate(el=>{
+    const button=el.querySelector('button.b-x');
+    if(!button)throw new Error('non-owner world window has no native close control');
+    button.click();
+  });
+  await waitFor(()=>document.querySelectorAll('section.win[data-type="studio-r2-world"]').length===1);
+  await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterEditing==='true');
+  const afterNonOwnerClose=Number(await world.getAttribute('data-emitter-offset-x'));
+  assert(Math.abs(afterNonOwnerClose-ownerDraftOffset)<.002,'disposing a non-owner view must preserve the owner\'s active draft');
+  assert.equal(await inspectorX.isDisabled(),false,'the owner view must retain inspector control after non-owner disposal');
+
+  // Recreate the second view, then dispose the actual owner. This time the shared draft must be cancelled.
+  await page.evaluate(()=>window.Jaskinia.ext.open('studio-r2-world',{fresh:true,w:.46,h:.7}));
+  await waitFor(()=>document.querySelectorAll('section.win[data-type="studio-r2-world"]').length===2);
+  const secondAfterReopen=worldViews.nth(1).locator('[data-r3-inspector="offset-x"]');
+  await secondAfterReopen.waitFor({state:'visible'});
+  assert.equal(await secondAfterReopen.isDisabled(),true,'a newly opened view must not take over the owner\'s active draft');
+  await ownerShell.evaluate(el=>{
+    const button=el.querySelector('button.b-x');
+    if(!button)throw new Error('owner world window has no native close control');
+    button.click();
+  });
   await waitFor(()=>document.querySelectorAll('section.win[data-type="studio-r2-world"]').length===1);
   const remainingWorld=worldViews.first();
   await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterEditing==='false');
