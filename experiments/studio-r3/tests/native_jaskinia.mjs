@@ -122,6 +122,56 @@ try{
   assert.equal(await world.getAttribute('data-emitter-history-undo'),'true','inspector apply must create one undo unit');
   await world.getByRole('button',{name:'Cofnij gest'}).click();
   await waitFor(({x})=>Math.abs(Number(document.querySelector('[data-studio-r2="world"]')?.dataset.emitterOffsetX)-x)<1e-6,{x:oldOffsetX});
+
+  // R3d: an incomplete or zero-length inspector draft must be cancellable, never committable.
+  const inspectorDirX=world.locator('[data-r3-inspector="direction-x"]');
+  const inspectorDirY=world.locator('[data-r3-inspector="direction-y"]');
+  const applyInspector=world.getByRole('button',{name:'Zastosuj inspektor'});
+  const cancelInspector=world.getByRole('button',{name:'Anuluj edycję'});
+  const inspectorStatus=world.locator('[data-r3-inspector-status]');
+  const relationBeforeInvalid=await world.evaluate(el=>({
+    x:Number(el.dataset.emitterOffsetX),y:Number(el.dataset.emitterOffsetY),
+    dx:Number(el.dataset.emitterDirectionX),dy:Number(el.dataset.emitterDirectionY)
+  }));
+  await inspectorDirX.fill('');
+  await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterEditing==='true');
+  assert.equal(await applyInspector.isDisabled(),true,'empty inspector field must block commit');
+  assert.equal(await cancelInspector.isDisabled(),false,'invalid draft must remain cancellable');
+  assert((await inspectorStatus.textContent()).includes('Uzupełnij wszystkie cztery pola.'),'empty field must explain the validation error');
+  await cancelInspector.click();
+  await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterEditing==='false');
+  const afterEmptyCancel=await world.evaluate(el=>({
+    x:Number(el.dataset.emitterOffsetX),y:Number(el.dataset.emitterOffsetY),
+    dx:Number(el.dataset.emitterDirectionX),dy:Number(el.dataset.emitterDirectionY)
+  }));
+  assert.deepEqual(afterEmptyCancel,relationBeforeInvalid,'cancelling an incomplete draft must restore the relation');
+
+  await inspectorDirX.fill('0');
+  await inspectorDirY.fill('0');
+  await waitFor(()=>document.querySelector('[data-r3-inspector-status]')?.textContent.includes('Wektor kierunku nie może być zerowy.'));
+  assert.equal(await applyInspector.isDisabled(),true,'zero direction vector must block commit');
+  await cancelInspector.click();
+  await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterEditing==='false');
+
+  // Closing the view that owns an inspector draft must cancel it for every other view.
+  const offsetBeforeClose=Number(await world.getAttribute('data-emitter-offset-x'));
+  await inspectorX.fill((offsetBeforeClose+.07).toFixed(3));
+  await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterEditing==='true');
+  await source.getByRole('button',{name:'Otwórz żywy świat'}).click({force:true});
+  await waitFor(()=>document.querySelectorAll('[data-studio-r2="world"]').length===2);
+  const worldViews=page.locator('[data-studio-r2="world"]');
+  const secondWorld=worldViews.nth(1);
+  const secondInspectorX=secondWorld.locator('[data-r3-inspector="offset-x"]');
+  await secondInspectorX.waitFor({state:'visible'});
+  assert.equal(await secondInspectorX.isDisabled(),true,'a second view must not take ownership of another view\'s open transaction');
+  await worldShell.first().locator('button.b-x').click({force:true});
+  await waitFor(()=>document.querySelectorAll('[data-studio-r2="world"]').length===1);
+  const remainingWorld=worldViews.first();
+  await waitFor(()=>remainingWorld.getAttribute('data-emitter-editing').then(v=>v==='false'));
+  const restoredAfterClose=Number(await remainingWorld.getAttribute('data-emitter-offset-x'));
+  assert(Math.abs(restoredAfterClose-offsetBeforeClose)<1e-6,'disposing the owning view must cancel its unfinished inspector transaction');
+  assert.equal(await remainingWorld.locator('[data-r3-inspector="offset-x"]').isDisabled(),false,'the remaining view must regain inspector ownership');
+
   // Snapshot-at-emission pins only source identity. Editing the image must not change existing snapshot particles.
   await world.getByRole('button',{name:'Wyczyść ślad'}).click();
   const binding=world.getByLabel('Zachowanie istniejących emisji');
@@ -193,7 +243,7 @@ try{
   assert.equal(await world.getAttribute('data-binding-mode'),'live');
   assert.equal(errors.length,0,'Browser errors: '+errors.join(' | '));
   await page.screenshot({path:'studio-r3-native-pass.png',fullPage:true});
-  console.log('PASS Studio R3c native: direct handles and numeric inspector, live-world authoring, one-gesture undo, source LIVE vs SNAPSHOT semantics');
+  console.log('PASS Studio R3d native: direct handles and inspector parity, validation/cancel, cross-view transaction ownership, LIVE vs SNAPSHOT semantics');
 }catch(error){
   try{await page.screenshot({path:'studio-r3-native-failure.png',fullPage:true});}catch{}
   console.error('Studio R3 native FAIL:',String(error),'browser errors:',errors);
