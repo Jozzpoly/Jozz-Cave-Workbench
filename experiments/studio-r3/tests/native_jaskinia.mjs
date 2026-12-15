@@ -121,7 +121,7 @@ try{
   assert(Math.abs(inspectedOffsetX-(oldOffsetX+.12))<.002,'numeric inspector did not apply the requested anchor offset');
   assert.equal(await world.getAttribute('data-emitter-history-undo'),'true','inspector apply must create one undo unit');
   await world.getByRole('button',{name:'Cofnij gest'}).click();
-  await waitFor(()=>Math.abs(Number(document.querySelector('[data-studio-r2="world"]')?.dataset.emitterOffsetX)-oldOffsetX)<1e-6);
+  await waitFor(({x})=>Math.abs(Number(document.querySelector('[data-studio-r2="world"]')?.dataset.emitterOffsetX)-x)<1e-6,{x:oldOffsetX});
   // Snapshot-at-emission pins only source identity. Editing the image must not change existing snapshot particles.
   await world.getByRole('button',{name:'Wyczyść ślad'}).click();
   const binding=world.getByLabel('Zachowanie istniejących emisji');
