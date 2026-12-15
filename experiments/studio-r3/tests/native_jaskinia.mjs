@@ -175,12 +175,18 @@ try{
   const liveCount=Number(await world.getAttribute('data-live-particles'));
   assert(liveCount>=5,'live mode did not produce live-bound particles');
   await activate(sourceShell);
-  await source.locator('.r2-palette button').nth(4).click();
-  sourceBox=await sourceCanvas.boundingBox();
-  pixel=await sourcePixel(12,11);
-  await page.mouse.click(pixel.x,pixel.y);
-  await waitFor(()=>document.querySelector('[data-studio-r2="source"]')?.dataset.sourceRev==='2');
-  await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.sourceRev==='2');
+  // Change the same visible pixel in every source frame so at least one current
+  // live-bound particle must sample the revised pixel, independent of its age.
+  for(let frame=1;frame<=4;frame++){
+    await source.getByRole('button',{name:String(frame),exact:true}).click();
+    await source.locator('.r2-palette button').nth(4).click();
+    sourceBox=await sourceCanvas.boundingBox();
+    pixel=await sourcePixel(12,11);
+    await page.mouse.click(pixel.x,pixel.y);
+    const expectedRevision=String(frame+1);
+    await waitFor(rev=>document.querySelector('[data-studio-r2="source"]')?.dataset.sourceRev===rev,expectedRevision);
+    await waitFor(rev=>document.querySelector('[data-studio-r2="world"]')?.dataset.sourceRev===rev,expectedRevision);
+  }
   const afterLiveBitmap=await canvas.evaluate(c=>c.toDataURL('image/png'));
   assert.notEqual(afterLiveBitmap,beforeLiveBitmap,'live-bound particles failed to reflect a source revision while the world was paused');
   assert(Number(await world.getAttribute('data-snapshot-particles'))>0,'old snapshot particles must coexist with newly live-bound particles');
