@@ -317,7 +317,8 @@
     field('offset-x','Kotwica X', '0.01');field('offset-y','Kotwica Y','0.01');
     field('direction-x','Kierunek X','0.01');field('direction-y','Kierunek Y','0.01');
     const inspectorStatus=node('span','r2-note');
-    const applyInspector=button('Zastosuj inspektor',()=>{if(sim.commitEmitterGesture()){render(sim.snap());}else{render(sim.snap());}});
+    let inspectorValid=true;
+    const applyInspector=button('Zastosuj inspektor',()=>{if(!inspectorValid)return;sim.commitEmitterGesture();render(sim.snap());});
     const cancelInspector=button('Anuluj edycję',()=>{sim.cancelEmitterGesture();render(sim.snap());});
     inspector.append(applyInspector,cancelInspector,inspectorStatus);
     root.insertBefore(inspector,root.lastChild);
@@ -332,8 +333,9 @@
     }
     function editInspector(){
       const values=Object.fromEntries(Object.entries(fields).map(([k,input])=>[k,Number(input.value)]));
-      if(Object.values(values).some(v=>!Number.isFinite(v))){inspectorStatus.textContent='Wpisz cztery poprawne liczby.';return;}
-      if(Math.hypot(values['direction-x'],values['direction-y'])<.0001){inspectorStatus.textContent='Wektor kierunku nie może być zerowy.';return;}
+      if(Object.values(values).some(v=>!Number.isFinite(v))){inspectorValid=false;applyInspector.disabled=true;inspectorStatus.textContent='Wpisz cztery poprawne liczby.';return;}
+      if(Math.hypot(values['direction-x'],values['direction-y'])<.0001){inspectorValid=false;applyInspector.disabled=true;inspectorStatus.textContent='Wektor kierunku nie może być zerowy.';return;}
+      inspectorValid=true;applyInspector.disabled=false;
       if(!sim.snap().emitterHistory.editing)sim.beginEmitterGesture();
       try{
         sim.updateEmitterGesture({
@@ -461,6 +463,7 @@
     }
     canvas.addEventListener('pointerdown',e=>{
       if(e.button!==0)return;
+      if(sim.snap().emitterHistory.editing)return; // Never merge an inspector draft with a pointer gesture.
       const p=pointer(e);if(!p)return;
       const s=sim.snap(),handle=hitHandle(p,s);
       e.preventDefault();canvas.setPointerCapture(e.pointerId);
