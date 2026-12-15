@@ -205,7 +205,25 @@ try{
   assert.equal(Number(await world.getAttribute('data-sim-ms')),pausedAt,'editing source did not advance paused world time');
 
   // Closing a viewport must not discard the old source revision needed by snapshot particles.
-  await worldShell.first().locator('button.b-x').click({force:true});
+  const windowsBeforeClose=await page.locator('section.win').evaluateAll(els=>els.map(el=>({
+    id:el.dataset.id,type:el.dataset.type,title:el.querySelector('.wtype')?.innerText,
+    views:[...el.querySelectorAll('[data-studio-r2]')].map(v=>v.dataset.studioR2)
+  })));
+  const closeTarget=worldShell.first();
+  assert.equal(await closeTarget.count(),1,'expected exactly one world window before closing the viewport: '+JSON.stringify(windowsBeforeClose));
+  console.log('R3d close target',JSON.stringify({
+    id:await closeTarget.getAttribute('data-id'),
+    type:await closeTarget.getAttribute('data-type'),
+    closeButtons:await closeTarget.locator('button.b-x').count(),
+    windows:windowsBeforeClose
+  }));
+  await closeTarget.locator('button.b-x').click({force:true});
+  await page.waitForTimeout(250);
+  const windowsAfterClose=await page.locator('section.win').evaluateAll(els=>els.map(el=>({
+    id:el.dataset.id,type:el.dataset.type,title:el.querySelector('.wtype')?.innerText,
+    views:[...el.querySelectorAll('[data-studio-r2]')].map(v=>v.dataset.studioR2)
+  })));
+  console.log('R3d windows after close',JSON.stringify(windowsAfterClose));
   await waitFor(()=>!document.querySelector('section.win[data-type="studio-r2-world"]'));
   await source.getByRole('button',{name:'Otwórz żywy świat'}).click({force:true});
   await world.waitFor({state:'visible'});
