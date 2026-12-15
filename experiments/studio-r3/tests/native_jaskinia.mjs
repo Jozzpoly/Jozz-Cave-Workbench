@@ -106,13 +106,15 @@ try{
   // R3c A/B: the numeric inspector edits the same relation while the world remains alive.
   const inspectorX=world.locator('[data-r3-inspector="offset-x"]');
   const oldOffsetX=Number(await world.getAttribute('data-emitter-offset-x'));
-  const shipBeforeInspector=await world.evaluate(el=>({x:Number(el.dataset.emitterAnchorX)-Number(el.dataset.emitterOffsetX),y:Number(el.dataset.emitterAnchorY)-Number(el.dataset.emitterOffsetY)}));
   const inspectorTime=Number(await world.getAttribute('data-sim-ms'));
   await inspectorX.fill((oldOffsetX+.12).toFixed(3));
   await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterEditing==='true');
-  await waitFor(()=>Number(document.querySelector('[data-studio-r2="world"]')?.dataset.simMs)>inspectorTime);
+  const shipAtInspectorStart=await world.evaluate(el=>({x:Number(el.dataset.emitterAnchorX)-Number(el.dataset.emitterOffsetX),y:Number(el.dataset.emitterAnchorY)-Number(el.dataset.emitterOffsetY)}));
+  const timeAtInspectorStart=Number(await world.getAttribute('data-sim-ms'));
+  await waitFor(t=>Number(document.querySelector('[data-studio-r2="world"]')?.dataset.simMs)>t+80,timeAtInspectorStart);
   const shipDuringInspector=await world.evaluate(el=>({x:Number(el.dataset.emitterAnchorX)-Number(el.dataset.emitterOffsetX),y:Number(el.dataset.emitterAnchorY)-Number(el.dataset.emitterOffsetY)}));
-  assert(Math.abs(shipDuringInspector.x-shipBeforeInspector.x)<1e-6&&Math.abs(shipDuringInspector.y-shipBeforeInspector.y)<1e-6,'numeric inspector must stabilize only the reference object');
+  assert(Number(await world.getAttribute('data-sim-ms'))>inspectorTime,'numeric inspector did not leave the world clock running');
+  assert(Math.abs(shipDuringInspector.x-shipAtInspectorStart.x)<1e-6&&Math.abs(shipDuringInspector.y-shipAtInspectorStart.y)<1e-6,'numeric inspector must stabilize only the reference object');
   await world.getByRole('button',{name:'Zastosuj inspektor'}).click();
   await waitFor(()=>document.querySelector('[data-studio-r2="world"]')?.dataset.emitterEditing==='false');
   const inspectedOffsetX=Number(await world.getAttribute('data-emitter-offset-x'));
