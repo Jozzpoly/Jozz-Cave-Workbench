@@ -320,25 +320,51 @@
     field('offset-x','Kotwica X', '0.01');field('offset-y','Kotwica Y','0.01');
     field('direction-x','Kierunek X','0.01');field('direction-y','Kierunek Y','0.01');
     const inspectorStatus=node('span','r2-note');
-    let inspectorValid=true;
-    const applyInspector=button('Zastosuj inspektor',()=>{if(!inspectorValid)return;sim.commitEmitterGesture();render(sim.snap());});
-    const cancelInspector=button('Anuluj edycję',()=>{sim.cancelEmitterGesture();render(sim.snap());});
+    inspectorStatus.dataset.r3InspectorStatus='true';
+    let inspectorValid=true,inspectorOwnsGesture=false;
+    const applyInspector=button('Zastosuj inspektor',()=>{
+      if(!inspectorOwnsGesture||!inspectorValid)return;
+      sim.commitEmitterGesture();inspectorOwnsGesture=false;render(sim.snap());
+    });
+    const cancelInspector=button('Anuluj edycję',()=>{
+      if(inspectorOwnsGesture)sim.cancelEmitterGesture();
+      inspectorOwnsGesture=false;render(sim.snap());
+    });
+    applyInspector.disabled=true;cancelInspector.disabled=true;
     inspector.append(applyInspector,cancelInspector,inspectorStatus);
     main.append(inspector);
     function syncInspector(s){
       if(!s.emitterHistory.editing){
+        Object.values(fields).forEach(input=>input.disabled=false);
         fields['offset-x'].value=s.emitter.offset.x.toFixed(3);
         fields['offset-y'].value=s.emitter.offset.y.toFixed(3);
         fields['direction-x'].value=s.emitter.direction.x.toFixed(3);
         fields['direction-y'].value=s.emitter.direction.y.toFixed(3);
-        inspectorValid=true;applyInspector.disabled=false;
+        inspectorValid=true;applyInspector.disabled=true;cancelInspector.disabled=true;
         inspectorStatus.textContent='Bez niezapisanej zmiany.';
-      }else if(inspectorValid){
-        inspectorStatus.textContent='Zmiana robocza — świat nadal żyje.';
+      }else if(inspectorOwnsGesture){
+        Object.values(fields).forEach(input=>input.disabled=false);
+        applyInspector.disabled=!inspectorValid;cancelInspector.disabled=false;
+        if(inspectorValid)inspectorStatus.textContent='Zmiana robocza — świat nadal żyje.';
+      }else{
+        Object.values(fields).forEach(input=>input.disabled=true);
+        applyInspector.disabled=true;cancelInspector.disabled=true;
+        inspectorStatus.textContent='Relacja jest edytowana przez uchwyt lub inny widok.';
       }
     }
     function editInspector(){
-      if(!sim.snap().emitterHistory.editing)sim.beginEmitterGesture();
+      if(!inspectorOwnsGesture){
+        if(sim.snap().emitterHistory.editing){
+          inspectorStatus.textContent='Relacja jest już edytowana w innym miejscu.';
+          return;
+        }
+        inspectorOwnsGesture=sim.beginEmitterGesture();
+        if(!inspectorOwnsGesture){
+          inspectorStatus.textContent='Nie można rozpocząć edycji relacji.';
+          return;
+        }
+        cancelInspector.disabled=false;
+      }
       const raw=Object.fromEntries(Object.entries(fields).map(([k,input])=>[k,input.value.trim()]));
       if(Object.values(raw).some(v=>v==='')){
         inspectorValid=false;applyInspector.disabled=true;
@@ -449,8 +475,8 @@
       root.dataset.emitterEditing=String(s.emitterHistory.editing);
       pauseBtn.textContent=s.paused?'Wznów świat':'Pauza świata';
       autoBtn.textContent=s.auto?'Steruj ręcznie':'Ruch automatyczny';
-      undoEmitterBtn.disabled=!s.emitterHistory.canUndo;
-      redoEmitterBtn.disabled=!s.emitterHistory.canRedo;
+      undoEmitterBtn.disabled=s.emitterHistory.editing||!s.emitterHistory.canUndo;
+      redoEmitterBtn.disabled=s.emitterHistory.editing||!s.emitterHistory.canRedo;
       syncInspector(s);
       bindingMode.value=s.bindingMode;
       pruneSources(s);
@@ -509,7 +535,12 @@
       if(dragging==='anchor'||dragging==='direction')sim.cancelEmitterGesture();
       dragging=null;
     });
-    ctx.onDispose(()=>{disposed=true;unsubSource();unsubWorld();if(dragging==='anchor'||dragging==='direction')sim.cancelEmitterGesture();dragging=null;});
+    ctx.onDispose(()=>{
+      disposed=true;unsubSource();unsubWorld();
+      if(inspectorOwnsGesture){sim.cancelEmitterGesture();inspectorOwnsGesture=false;}
+      else if(dragging==='anchor'||dragging==='direction')sim.cancelEmitterGesture();
+      dragging=null;
+    });
   }
   API.type('studio-r2-source',{group:'studio',name:'Studio R2 — źródło',desc:'Ręcznie edytuj klatki i obserwuj ich żywe zastosowanie.',glyph:'t_wybor',fill:true,noZoom:true,sized:false,render:sourceView});
   API.type('studio-r2-world',{group:'studio',name:'Studio R2 — świat',desc:'Żywy ruch i cząstki z tego samego dokumentu, bez resetu przy edycji.',glyph:'t_wybor',fill:true,noZoom:true,sized:false,render:worldView});
