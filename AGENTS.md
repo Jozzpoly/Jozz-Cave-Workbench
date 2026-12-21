@@ -1,5 +1,7 @@
 # AGENTS.md: start here
 
+> **The living Jaskinia is elsewhere (since 8 Dec 2026):** https://github.com/Jozzpoly/Jaskinia, open at https://jaskinia.jozzpoly.workers.dev. This repository is the measure of look and handling, and its workflow still publishes the facts file about the repositories. New features are built there, not here; the reading order below describes this build.
+
 For any agent (Claude, GPT, Codex) working on Jaskinia. **First read the [Jaskinia compass (issue #5)](https://github.com/Jozzpoly/Jozz-Cave-Workbench/issues/5)**, in Polish: what Jaskinia is for, who holds what, and how we work with the owner. It is the one place for that; changes go there, not into new START_HERE files. Then read this file, then these, in order:
 1. [docs/2026-10-22-v641-ruch-poprawki.md](docs/2026-10-22-v641-ruch-poprawki.md): v6.4.1, the reviewers' findings on Ruch fixed and kept as checks (a part is known again by where it sits, not by its name alone; two windows add up; one finger, one gesture).
 2. [docs/2026-10-20-v64-ruch.md](docs/2026-10-20-v64-ruch.md): v6.4, Ruch (the owner gives his own parts their axes and motion by hand, kept for agents) and his surfaces speaking about the works first, with the workshop's process on call.
@@ -162,23 +164,6 @@ Interface strings are written in Polish in the source and wrapped in `t('…')`.
 
 The order in which to tackle these is in [docs/2026-10-16-szwy.md](docs/2026-10-16-szwy.md), which replaces the order in the view from above.
 
-## The owner's own words: when agents merge their own PRs (14 Nov 2026, 23:46)
+## When agents merge their own PRs
 
-In Polish, verbatim, typos kept — this is his statement of consent, not our paraphrase. Our reading of
-it follows the quote and is marked as ours.
-
-Jego własne zdanie, dosłownie, z literówkami i bez naszej parafrazy — on sam ujął je w cudzysłów
-jako oświadczenie zgody:
-
-> Agenci scalają swoje pr gdy CI jest zielone i druga linia sprawdziła je u źródła.
-> Pr który który mówi, że sam jest dowodem albo decyzja o fundamencie,  scalają tylko po mojej zgodzie, wystarczy tylko "tak", albo inny synonim zgody lub potwierdzenia.
-
-Zaraz po nim dodał: *Nie jestem pewny czy to wystarczy na dłużej ale jakby co to będziemy budować
-lepsze wersję w przyszłości.* Czyli ta zasada sama jest tymczasowa.
-
-**Nasza wykładnia, nasza — nie jego.** Druga linia to agent, który **nie** robił tej zmiany i powtórzył
-polecenia u źródła: testy, próbne scalenie z dzisiejszym `main`, sprawdzenie pod żywym adresem, jeśli
-rzecz ma adres. Wynik zapisuje z poleceniem, w PR-ze albo w przekazie między liniami. Gdy opis PR-a
-mówi o sobie, że jest dowodem, a autor zmienił zdanie później — wygrywa wersja ostrożniejsza, dopóki
-właściciel nie powie *tak*. Z nim zostają, jego własnymi słowami: *„Istotne nieodwracalne decyzje dotyczące mojego dorobku,
-prywatności, dostępu, pieniędzy i rzeczywistego przełączenia używanej Jaskini”* (rozmowa z Opusem czatu, tura 153, ok. 10 XI wieczorem — datę podaje raport odcinka tur 150–164, liczony z treści tur, bo sam zapis rozmowy nie ma godzin). Scalenie, które przełącza jego codzienne okno, nie jest *swoim PR-em* w sensie tej zgody.
+One rule covers all of the owner's repositories: the end of [`AGENTS.md` in the living Jaskinia](https://github.com/Jozzpoly/Jaskinia/blob/main/AGENTS.md) ("Kiedy agenci scalają sami"), his own words and our reading of them. In short: the author merges when CI is green and the thing was checked at the source. A second line always looks at a storage format, a migration, access, deleting data or a contract between modules. The owner's "tak" is for what is his and cannot be undone.
