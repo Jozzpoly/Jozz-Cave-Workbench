@@ -7,26 +7,26 @@
     "repository": "Jozzpoly/Jozz-Cave-Workbench",
     "ref": "main",
     "commit": "41b54c9b41f6ecbcf762f16b43e72fb9883cdc09",
-    "html_blob": "f5eef631396416152c0acf7a3d23ce18f6a165ba",
-    "workflow_run": "https://github.com/Jozzpoly/Jozz-Cave-Workbench/actions/runs/50784829761"
+    "html_blob": "40f2a7e4b747995ce789893f288dcca801709f81",
+    "workflow_run": "https://github.com/Jozzpoly/Jozz-Cave-Workbench/actions/runs/50899821237"
   },
   "data": {
     "repository_count": 29,
     "scope": "public-repositories-only",
     "historical_snapshot": "2026-12-21",
-    "generated": "2026-12-21T10:55+00:00",
-    "generated_ts": 1797850506,
+    "generated": "2026-12-21T21:11+00:00",
+    "generated_ts": 1797887483,
     "auto_refresh": true,
     "refresh": "scheduled every 3 h on main, but GitHub drops scheduled runs under load: measured 14 Nov 2026, only about two runs a day actually fire. Published when a fact or the page changed, or the data is over 20 h old; 'generated' above says how old this data really is (.github/workflows/dom-odswiezanie.yml)",
     "coverage": "29/29",
     "api_unknown": [],
     "zagraj": {
-      "checked_at": "2026-12-21 10:55 UTC",
+      "checked_at": "2026-12-21 21:11 UTC",
       "answering": 11,
       "of": 11,
       "method": "HTTP GET bez przeglądarki: adres odpowiada albo nie. To nie jest test samej gry."
     },
-    "fingerprint": "30f5b15b49013fdf"
+    "fingerprint": "87b0672f94acd572"
   },
   "limitations": [
     "experimental_only",
@@ -48,7 +48,7 @@
     "tested_before_publishing": "Jaskinia's browser suites (tools/testy.py) and continuity from the page published before (tools/dom_ciaglosc_test.mjs)",
     "previous": {
       "commit": "41b54c9b41f6ecbcf762f16b43e72fb9883cdc09",
-      "data": "2026-12-21T00:31+00:00"
+      "data": "2026-12-21T10:55+00:00"
     }
   }
 }
