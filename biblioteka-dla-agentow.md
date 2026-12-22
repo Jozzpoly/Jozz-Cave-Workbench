@@ -1,6 +1,6 @@
 # Biblioteka Jozzpoly — brief dla agentów
 
-Zrzut: 2026-12-21 22:48 UTC. Pokrycie: 29/29 repo (29 publicznych, 0 prywatnych). To migawka, nie żywa prawda: przed działaniem sprawdź żywy branch, PR i CI.
+Zrzut: 2026-12-22 02:45 UTC. Pokrycie: 29/29 repo (29 publicznych, 0 prywatnych). To migawka, nie żywa prawda: przed działaniem sprawdź żywy branch, PR i CI.
 
 ## Zasady pracy
 **Granica rozstrzygnięta przez właściciela, jego słowami (10 XI 2026):** „Istotne nieodwracalne decyzje dotyczące mojego dorobku, prywatności, dostępu, pieniędzy i rzeczywistego przełączenia używanej Jaskini” zostają z nim. Reszta to zawodowy osąd agentów.
@@ -54,7 +54,7 @@ _Czy postać w grze może naprawdę żyć: czuć, pamiętać, działać sama i b
 ### Companion-Brain-Lab
 - Po co (hipoteza): Towarzysz gracza z prawdziwym, lokalnym mózgiem: autonomia, współpraca taktyczna i szybkie polecenia.
 - README: Independent R&D on embodied cooperation between a player and one-to-few NPC teammates. The aim is a competent, readable, correctable partner in a real shared world—not a chatbot, follower demo, behavior-list framework, or debug-only success.
-- Życie: uśpione · ostatnia aktywność: 40 dni temu · commitów 1494 · gałęzi 1 · PR otwartych 0
+- Życie: uśpione · ostatnia aktywność: 41 dni temu · commitów 1494 · gałęzi 1 · PR otwartych 0
 - Stan według repo (`docs/STATE.md`, 2026-11-10): „The project studies competent embodied cooperative NPCs: one, later a few companions, with a cheap local live brain, useful preparation/combat and situational initiative, quick player direction and correction, and inspectable factual World consequences. The…”
   - dalej według notatki: That a document named CURRENT.md from Sep 27 is today's execution plan. Its wide account is historically useful, but this snapshot + live evidence + new Owner input…
   - dalej według notatki: That the most recent experimental PR was merged or endorsed. It was not. The PR/archive status may change when cleanup completes: consult the manifest and live Git refs.
@@ -79,7 +79,7 @@ _Jak dać graczowi i aktorowi fizyczne ciało, które słucha intencji, zamiast 
 ### Combat-Lab
 - Po co (hipoteza): Odkrywanie ucieleśnionej walki i ruchu. Na main stoi neutralna próbka, a prawdziwe eksperymenty żyją na osobnych gałęziach.
 - README: Eksperymentalne laboratorium ruchu, fizycznie różnych ciał, tłumu, kontaktu i zmienianej przez człowieka materii. Nie jest gotową grą ani zaakceptowanym silnikiem walki.
-- Życie: uśpione · ostatnia aktywność: 40 dni temu · commitów 2028 · gałęzi 3 · PR otwartych 0
+- Życie: uśpione · ostatnia aktywność: 41 dni temu · commitów 2028 · gałęzi 3 · PR otwartych 0
 - Stan według repo (`docs/RESEARCH_STATE.md`, 2026-11-10): „Cel: odkrywać w otwartym, edytowalnym świecie fizycznie odmienne organizmy, rzeczywisty ruch i nacisk, relacje ciał/materii, crowds, reakcje, a w przyszłości walkę. Nie budować ponownie ruchu kulek po trasach ani…”
 - [średnie] 4 dokumenty wejścia na main: AGENTS.md, README.md, docs/RESEARCH_STATE.md, docs/history/RESEARCH_STATE_OVERLAYS_THROUGH_2026-10-10.md.
 - Dokumenty wejścia wskazują gałęzie: `archive/all-research-pre-provider-handoff-2026-11-10`, `rehearsal/current`
@@ -90,7 +90,7 @@ _Jak dać graczowi i aktorowi fizyczne ciało, które słucha intencji, zamiast 
 ### Jozz-Universal-Rig-Editor
 - Po co (hipoteza): Lokalny warsztat do riggowania intencji na prawdziwych assetach. Fundament przetestowałeś, potem świadomie go wstrzymałeś.
 - README: JURE is a local web workbench for visually authoring rig intent on real assets without making source files, renderer state, or runtime state the authored truth.
-- Życie: wstrzymane · ostatnia aktywność: 101 dni temu · commitów 372 · gałęzi 49 · PR otwartych 1
+- Życie: wstrzymane · ostatnia aktywność: 102 dni temu · commitów 372 · gałęzi 49 · PR otwartych 1
 - Stan według repo (`docs/STATUS.md`): „The owner-tested foundation is usable and the project is intentionally paused before the next fundamental product/design phase.”
   - dalej według notatki: Design JURE as the owner's practical visual rigging workbench for current projects, with JV/JV-Web as the first real consumer and later native JV / JV+VAW possible…
   - dalej według notatki: minimal SourceRevision vs placed source instance/registration semantics;
@@ -103,7 +103,7 @@ _Jak dać graczowi i aktorowi fizyczne ciało, które słucha intencji, zamiast 
 ### Box3d-Character-Controler
 - Po co (hipoteza): Laboratorium ucieleśnionego gracza: fizyczne ciało, które nie odbiera kontroli ani frajdy. Tu powstała lekcja E17.
 - README: Public browser laboratory for one broader question: How can a player possess a physically meaningful body while retaining enough control, readability and fun that physics becomes part of gameplay rather than an obstacle?
-- Życie: uśpione · ostatnia aktywność: 101 dni temu · commitów 974 · gałęzi 20 · PR otwartych 0
+- Życie: uśpione · ostatnia aktywność: 102 dni temu · commitów 974 · gałęzi 20 · PR otwartych 0
 - Stan według repo (`docs/PROJECT_STATE.md`, 2026-09-10): „The repository remains an Embodied Player Laboratory, not a realistic-ragdoll project.”
 - [średnie] 20 gałęzi na remote; 19 z nich nie ruszało się od ponad 3 tygodni i nie mieści się w main.
 - Dokumenty wejścia wskazują gałęzie: `archive/pre-cleanup-2026-09-09-dca388f4`
@@ -148,7 +148,7 @@ _Zbuduj, uruchom, obserwuj, popraw, wsiądź i jedź: warsztat maszyn od wokseli
 ### JV-Box3D-Web-experiment
 - Po co (hipoteza): JV Web: przeglądarkowa linia Jozz Vehicle, którą można prowadzić na komputerze i telefonie; demo dla znajomych.
 - README: JV Web is the browser product line for Jozz Vehicle: a driveable desktop/mobile product, practical vehicle-physics R&D surface and evidence-backed experimentation environment.
-- Życie: żywe · ostatnia aktywność: dziś · commitów 2026 · gałęzi 5 · PR otwartych 0
+- Życie: żywe · ostatnia aktywność: dziś · commitów 2030 · gałęzi 6 · PR otwartych 0
 - Stan według repo (`docs/PROJECT_STATE.md`, 2026-09-13): „NORMAL PRODUCT ITERATION / SPAWN QOL ACCEPTED”
   - dalej według notatki: Spawn no longer controls the schedule.
   - dalej według notatki: useful natural physical steering self-return;
@@ -162,7 +162,7 @@ _Zbuduj, uruchom, obserwuj, popraw, wsiądź i jedź: warsztat maszyn od wokseli
 ### voxel-aeronautics-workshop
 - Po co (hipoteza): Warsztat maszyn budowanych blok po bloku: budujesz, uruchamiasz w fizyce i rozumiesz, dlaczego lecą albo się rozpadają.
 - README: Workbench Foundation - Gate C Stable Base Desktop voxel engineering sandbox where the player builds, tests and pilots their own machine. Gate C is the stable gameplay base: Blueprint v12 Assembly Spaces, deterministic multi-body compilation, articulated real-Cannon flight, strict runtime ownership a
-- Życie: uśpione · ostatnia aktywność: 62 dni temu · commitów 558 · gałęzi 3 · PR otwartych 1
+- Życie: żywe · ostatnia aktywność: dziś · commitów 560 · gałęzi 3 · PR otwartych 1
 - Stan według repo (`AI_PROJECT_MEMORY.md`): „Current source of truth: Workbench Foundation on stable Gate C.”
 - [średnie] 5 dokumentów wejścia na main: AI_PROJECT_MEMORY.md, README.md, docs/README.md, docs/recovery/README.md i inne.
 - Dokumenty wejścia: `AI_PROJECT_MEMORY.md`, `README.md`, `docs/README.md`, `docs/recovery/README.md`, `tools/blockbench_import_studio/README.md`
@@ -252,7 +252,7 @@ _Jak Ty i agenci dzielicie rzeczywistość projektów, żebyś nie był kurierem
 ### Jozz-Cave-Workbench
 - Po co (hipoteza): Dom Jaskini, Twojego okna na wszystkie projekty: kod, testy, kompas i publiczny podgląd. Twoja prywatna Jaskinia żyje jako artefakt.
 - README: [!IMPORTANT] Stan na 14 XI 2026 (Opus czatu, autor większości tego repo; tylko dokumentacja). Kilka zdań niżej jest nieaktualnych: - „Status: v6.4, 21 Oct, in the owner's private claude.ai artifact” — żywa jest v6.4.1 na GitHub Pages, publikowana automatem dom-odswiezanie.yml (od 10 XI; harmonogram 
-- Życie: żywe · ostatnia aktywność: dziś · commitów 457 · gałęzi 38 · PR otwartych 2
+- Życie: żywe · ostatnia aktywność: dziś · commitów 458 · gałęzi 38 · PR otwartych 2
 - [średnie] 38 gałęzi na remote; 17 z nich nie ruszało się od ponad 3 tygodni i nie mieści się w main.
 - [średnie] 17 gałęzi mieści się w całości w main: ich usunięcie nie straci żadnego commita.
 - Dokumenty wejścia wskazują gałęzie: `gh-pages`, `v6-materialy`
@@ -308,6 +308,15 @@ _Od czego zaczęło się na GitHubie: mod do Minecrafta, vibe-coding, pusty pomy
 ## Bez rodziny
 _Repo nowsze niż ostatni przegląd Claude. Przypisanie do rodziny to propozycja do Twojej decyzji._ (hipoteza)
 
+### Jaskinia
+- Po co (hipoteza): None
+- README: Dom właściciela dla ludzi i agentów: tu leżą jego projekty, gry i narzędzia, tu je otwiera w oknach, gra w nie i buduje, a agenci pracują przy tym razem z nim. Żywy adres: jaskinia.jozzpoly.workers.dev/jaskinia/. Czytać może każdy, bez logowania; zmieniać tylko z kluczem albo jako propozycję.
+- Życie: żywe · ostatnia aktywność: dziś · commitów 1687 · gałęzi 21 · PR otwartych 6
+- [średnie] 14 dokumentów wejścia na main: AGENTS.md, README.md, proby/README.md, docs/dawcy/README.md i inne.
+- Dokumenty wejścia wskazują gałęzie: `fable/okno-rzecz`, `podglad/dowody-studio-r2`
+- Dokumenty wejścia: `AGENTS.md`, `README.md`, `proby/README.md`, `docs/dawcy/README.md`, `proby/b1-drzwi-passkey/README.md`, `proby/e1-wersje/README.md`
+- Repo: https://github.com/Jozzpoly/Jaskinia
+
 ### Coopege
 - Po co (hipoteza): None
 - README: [!IMPORTANT] Stan na 14 XI 2026 (Opus czatu, tylko dokumentacja). main opisuje stan z 15 VI 2026 (M8 VS-3, „owner retest”). Nowsza praca nigdy nie trafiła na main: łańcuch B1–B5 i odrodzenie R0 z 22–23 X (PR #1–#8), dokument autorski A0/A1 i dwa eksperymenty edytora z 9–10 XI (PR #11–#13). Ostatnia 
@@ -318,15 +327,6 @@ _Repo nowsze niż ostatni przegląd Claude. Przypisanie do rodziny to propozycja
 - Dokumenty wejścia wskazują gałęzie: `dowody/ci-2026-10-23-24`, `experiment/coopege-portable-return-2026-10-26`
 - Dokumenty wejścia: `AGENTS.md`, `AI_PROJECT_MEMORY.md`, `README.md`, `START_HERE.md`, `docs/decisions/README.md`, `docs/migration/README.md`
 - Repo: https://github.com/Jozzpoly/Coopege
-
-### Jaskinia
-- Po co (hipoteza): None
-- README: Dom właściciela dla ludzi i agentów: tu leżą jego projekty, gry i narzędzia, tu je otwiera w oknach, gra w nie i buduje, a agenci pracują przy tym razem z nim. Żywy adres: jaskinia.jozzpoly.workers.dev/jaskinia/. Czytać może każdy, bez logowania; zmieniać tylko z kluczem albo jako propozycję.
-- Życie: żywe · ostatnia aktywność: dziś · commitów 1647 · gałęzi 19 · PR otwartych 7
-- [średnie] 14 dokumentów wejścia na main: AGENTS.md, README.md, proby/README.md, docs/dawcy/README.md i inne.
-- Dokumenty wejścia wskazują gałęzie: `fable/okno-rzecz`, `podglad/dowody-studio-r2`
-- Dokumenty wejścia: `AGENTS.md`, `README.md`, `proby/README.md`, `docs/dawcy/README.md`, `proby/b1-drzwi-passkey/README.md`, `proby/e1-wersje/README.md`
-- Repo: https://github.com/Jozzpoly/Jaskinia
 
 ### planet-matter-lab
 - Po co (hipoteza): None
@@ -340,14 +340,12 @@ _Repo nowsze niż ostatni przegląd Claude. Przypisanie do rodziny to propozycja
 - Dokumenty wejścia: `AI_PROJECT_MEMORY.md`, `README.md`, `docs/CURRENT_STATE_AND_BRANCH_CONSOLIDATION_2026-12-07.md`, `docs/README.md`, `results/README.md`, `research-archives/c0-s0b4-review-2026-12-06.tar.gz.b64/README.md`
 - Repo: https://github.com/Jozzpoly/planet-matter-lab
 
-## Zmiany od poprzedniego zrzutu (2026-12-21 21:11 UTC)
-- Llm-Live-NPC: +2 commity, +1 gałąź, życie: uśpione → żywe
-- JV-Box3D-Web-experiment: +2 commity, +1 gałąź, życie: stygnące → żywe
-- Coopege: +2 commity, +1 gałąź, życie: uśpione → żywe
-- Feniks-Studio: +2 commity, +1 gałąź, życie: uśpione → żywe
-- Jozz-Cave-Workbench: +3 commity, +1 gałąź
-- Jaskinia: +3 commity, +1 gałąź
-- ustalenie zniknęło: Jozz-Cave-Workbench: main stoi od 5 gru, a najświeższy commit jest na gh-pages (21 gru).
+## Zmiany od poprzedniego zrzutu (2026-12-21 22:48 UTC)
+- Jaskinia: +40 commitów, +3 gałęzie, −1 gałąź (usunięte)
+- JV-Box3D-Web-experiment: +4 commity, +1 gałąź
+- voxel-aeronautics-workshop: +2 commity, życie: uśpione → żywe
+- Jozz-Cave-Workbench: +1 commit
+- nowe ustalenia: Jaskinia:wchloniete
 
 ## Lekcje, które przeszły między światami
 - **E17 — Najpierw intencja, potem skończone wykonanie** (Box3d-Character-Controler → Combat-Lab). Źródło: https://github.com/Jozzpoly/Box3d-Character-Controler/blob/e7a98beaca4c010e056c31db97b33c05b4610e38/docs/PROJECT_STATE.md#L83-L128. Droga: Natywnie. Combat znał E17 z własnego BODY_WORLD (7.10), a negatywną połowę doczytał u dawcy. Drzwi w Medium powstały minutę przed użyciem, więc były zapisem, nie odkryciem.
