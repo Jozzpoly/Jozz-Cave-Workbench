@@ -93,7 +93,10 @@ SHORT = {  # display short names (the long ones break layouts)
 
 IDENTITY = {  # Claude's one-line hypotheses (status: hypothesis until the Owner ratifies)
     "Mini_Feniks": "Poważna próba złożenia jak największej części marzenia o Feniksie w jedną żywą krainę; po pierwszym graniu budowa wstrzymana, trwa ocena fundamentu.",
-    "Jozz-Cave-Workbench": "Dom Jaskini, Twojego okna na wszystkie projekty: kod, testy, kompas i publiczny podgląd. Twoja prywatna Jaskinia żyje jako artefakt.",
+    "Jozz-Cave-Workbench": "Stara Jaskinia (v6) z października. Nikt jej już nie rozwija: zostaje miarą wyglądu i ręki, a jej automat dalej liczy fakty o repozytoriach.",
+    "Jaskinia": "Dom na wszystko, co robisz: projekty, gry i narzędzia w oknach, które sam układasz, i agenci, którzy pracują tu razem z Tobą.",
+    "Coopege": "Kooperacyjne RPG akcji dla dwóch graczy w jednej sieci: wspólny świat, jedna kamera i studio, w którym się ten świat układa.",
+    "planet-matter-lab": "Prawdziwa trójwymiarowa planeta, w której da się kopać: jaskinie, tunele, nawisy i budowle z jednej materii. Na razie badania, jak ją zapisać i rysować.",
     "Feniks-Studio": "Warsztat do tworzenia miejsc, rzeczy i eksperymentów przyszłego Feniksa. Dziś badania i plan bez aplikacji: budowę wstrzymałeś, a Jaskinia jest jednym z kandydatów na jego dom.",
     "Splot": "Mały żywy świat 2.5D: materia, którą można przekształcać, kilka poziomów i zachowania, które reagują na zmiany. Grywalny punkt wyjścia, a geometria K3 jako osobny dawca.",
     "ReflexBrain-Lab": "Czy tani, lokalny mechanizm uczący się wyciągnie znaczenie z prywatnego doświadczenia żyjącego, ucieleśnionego aktora.",
