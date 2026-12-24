@@ -1,6 +1,6 @@
 # Biblioteka Jozzpoly — brief dla agentów
 
-Zrzut: 2026-12-24 09:24 UTC. Pokrycie: 29/29 repo (29 publicznych, 0 prywatnych). To migawka, nie żywa prawda: przed działaniem sprawdź żywy branch, PR i CI.
+Zrzut: 2026-12-24 10:43 UTC. Pokrycie: 29/29 repo (29 publicznych, 0 prywatnych). To migawka, nie żywa prawda: przed działaniem sprawdź żywy branch, PR i CI.
 
 ## Zasady pracy
 **Granica rozstrzygnięta przez właściciela, jego słowami (10 XI 2026):** „Istotne nieodwracalne decyzje dotyczące mojego dorobku, prywatności, dostępu, pieniędzy i rzeczywistego przełączenia używanej Jaskini” zostają z nim. Reszta to zawodowy osąd agentów.
@@ -15,6 +15,17 @@ Nasze własne reguły czytania tych danych (nie jego słowa):
 
 ## Żywe istoty
 _Czy postać w grze może naprawdę żyć: czuć, pamiętać, działać sama i być partnerem?_ (hipoteza)
+
+### ReflexBrain-Lab
+- Po co (hipoteza): Czy tani, lokalny mechanizm uczący się wyciągnie znaczenie z prywatnego doświadczenia żyjącego, ucieleśnionego aktora.
+- README: Stan badań: 10 listopada 2026. Ten plik i AGENTS.md są niezależne od ChatGPT, Clauda, Codexa, Groka i pamięci rozmów. Właściciel może przez pewien czas nie korzystać z GPT. Nie wymagaj od niego ręcznego odtwarzania historii projektu.
+- Życie: żywe · ostatnia aktywność: dziś · commitów 1761 · gałęzi 17 · PR otwartych 10
+- [średnie] Na main nie ma kodu: 7 plików, same dokumenty i konfiguracja.
+- [średnie] 17 gałęzi na remote; 16 z nich nie ruszało się od ponad 3 tygodni i nie mieści się w main.
+- Dokumenty wejścia wskazują gałęzie: `delivery/r8-private-windows-playtest-2026-10-26`
+- Dokumenty wejścia: `AGENTS.md`, `README.md`
+- Pages: https://jozzpoly.github.io/ReflexBrain-Lab/
+- Repo: https://github.com/Jozzpoly/ReflexBrain-Lab
 
 ### Llm-Live-NPC
 - Po co (hipoteza): NPC napędzany małym LLM, który mieszka w świecie: widzi tylko swoje, pamięta i działa wyłącznie przez sprawdzone możliwości świata.
@@ -39,17 +50,6 @@ _Czy postać w grze może naprawdę żyć: czuć, pamiętać, działać sama i b
 - Dokumenty wejścia wskazują gałęzie: `genome-embodiment-redesign-audit-2026-09-10`, `m5a-dynamic-habitat-memory-audit-2026-09-10`
 - Dokumenty wejścia: `README.md`, `docs/CURRENT_STATE.md`
 - Repo: https://github.com/Jozzpoly/Gloopipelago
-
-### ReflexBrain-Lab
-- Po co (hipoteza): Czy tani, lokalny mechanizm uczący się wyciągnie znaczenie z prywatnego doświadczenia żyjącego, ucieleśnionego aktora.
-- README: Stan badań: 10 listopada 2026. Ten plik i AGENTS.md są niezależne od ChatGPT, Clauda, Codexa, Groka i pamięci rozmów. Właściciel może przez pewien czas nie korzystać z GPT. Nie wymagaj od niego ręcznego odtwarzania historii projektu.
-- Życie: uśpione · ostatnia aktywność: 30 dni temu · commitów 1760 · gałęzi 17 · PR otwartych 10
-- [średnie] Na main nie ma kodu: 6 plików, same dokumenty i konfiguracja.
-- [średnie] 17 gałęzi na remote; 16 z nich nie ruszało się od ponad 3 tygodni i nie mieści się w main.
-- Dokumenty wejścia wskazują gałęzie: `delivery/r8-private-windows-playtest-2026-10-26`
-- Dokumenty wejścia: `AGENTS.md`, `README.md`
-- Pages: https://jozzpoly.github.io/ReflexBrain-Lab/
-- Repo: https://github.com/Jozzpoly/ReflexBrain-Lab
 
 ### Companion-Brain-Lab
 - Po co (hipoteza): Towarzysz gracza z prawdziwym, lokalnym mózgiem: autonomia, współpraca taktyczna i szybkie polecenia.
@@ -212,7 +212,7 @@ _Zbuduj, uruchom, obserwuj, popraw, wsiądź i jedź: warsztat maszyn od wokseli
 ### JV-Box3D-Web-Public
 - Po co (hipoteza): Publiczne wdrożenie JV Web, zawierające wyłącznie gotowe artefakty.
 - README: Public, artifact-only deployment repository for JV Web.
-- Życie: uśpione · ostatnia aktywność: 123 dni temu · commitów 50 · gałęzi 2 · PR otwartych 0
+- Życie: uśpione · ostatnia aktywność: 124 dni temu · commitów 50 · gałęzi 2 · PR otwartych 0
 - Stan według repo (`HANDOFF.md`): „This repository is public artifact/provenance only. Product development belongs in Jozzpoly/JV-Box3D-Web-experiment.”
 - [średnie] 5 plików większych niż 5 MB na main (największy: __jv_scan__/tiles/tile_003.bin, 11.5 MB).
 - Dokumenty wejścia wskazują gałęzie: `preview/p1-2-owner`
@@ -252,7 +252,7 @@ _Jak Ty i agenci dzielicie rzeczywistość projektów, żebyś nie był kurierem
 ### Jozz-Cave-Workbench
 - Po co (hipoteza): Stara Jaskinia (v6) z października. Nikt jej już nie rozwija: zostaje miarą wyglądu i ręki, a jej automat dalej liczy fakty o repozytoriach.
 - README: [!IMPORTANT] Stan na 14 XI 2026 (Opus czatu, autor większości tego repo; tylko dokumentacja). Kilka zdań niżej jest nieaktualnych: - „Status: v6.4, 21 Oct, in the owner's private claude.ai artifact” — żywa jest v6.4.1 na GitHub Pages, publikowana automatem dom-odswiezanie.yml (od 10 XI; harmonogram 
-- Życie: żywe · ostatnia aktywność: dziś · commitów 466 · gałęzi 39 · PR otwartych 2
+- Życie: żywe · ostatnia aktywność: dziś · commitów 467 · gałęzi 39 · PR otwartych 2
 - [średnie] 39 gałęzi na remote; 17 z nich nie ruszało się od ponad 3 tygodni i nie mieści się w main.
 - [średnie] 18 gałęzi mieści się w całości w main: ich usunięcie nie straci żadnego commita.
 - Dokumenty wejścia wskazują gałęzie: `gh-pages`, `v6-materialy`
@@ -311,7 +311,7 @@ _Repo nowsze niż ostatni przegląd Claude. Przypisanie do rodziny to propozycja
 ### Jaskinia
 - Po co (hipoteza): Dom na wszystko, co robisz: projekty, gry i narzędzia w oknach, które sam układasz, i agenci, którzy pracują tu razem z Tobą.
 - README: Dom właściciela dla ludzi i agentów: tu leżą jego projekty, gry i narzędzia, tu je otwiera w oknach, gra w nie i buduje, a agenci pracują przy tym razem z nim. Żywy adres: jaskinia.jozzpoly.workers.dev/jaskinia/. Czytać może każdy, bez logowania; zmieniać tylko z kluczem albo jako propozycję.
-- Życie: żywe · ostatnia aktywność: dziś · commitów 2013 · gałęzi 25 · PR otwartych 3
+- Życie: żywe · ostatnia aktywność: dziś · commitów 2047 · gałęzi 20 · PR otwartych 0
 - [średnie] 14 dokumentów wejścia na main: AGENTS.md, README.md, proby/README.md, docs/dawcy/README.md i inne.
 - Dokumenty wejścia wskazują gałęzie: `fable/okno-rzecz`
 - Dokumenty wejścia: `AGENTS.md`, `README.md`, `proby/README.md`, `docs/dawcy/README.md`, `proby/b1-drzwi-passkey/README.md`, `proby/e1-wersje/README.md`
@@ -340,12 +340,10 @@ _Repo nowsze niż ostatni przegląd Claude. Przypisanie do rodziny to propozycja
 - Dokumenty wejścia: `AI_PROJECT_MEMORY.md`, `README.md`, `docs/CURRENT_STATE_AND_BRANCH_CONSOLIDATION_2026-12-07.md`, `docs/README.md`, `results/README.md`, `research-archives/c0-s0b4-review-2026-12-06.tar.gz.b64/README.md`
 - Repo: https://github.com/Jozzpoly/planet-matter-lab
 
-## Zmiany od poprzedniego zrzutu (2026-12-24 01:35 UTC)
-- Jozz-Cave-Workbench: +3 commity, +1 gałąź
-- Jaskinia: +143 commity, +3 gałęzie, −4 gałęzie (usunięte)
-- JV-Box3D-Web-experiment: +2 commity
-- ReflexBrain-Lab: życie: stygnące → uśpione
-- ustalenie zniknęło: Jaskinia: 7 szkiców PR; najdawniej ruszany 15 gru.
+## Zmiany od poprzedniego zrzutu (2026-12-24 09:24 UTC)
+- Jaskinia: +34 commity, −5 gałęzi (usunięte)
+- ReflexBrain-Lab: +1 commit, życie: uśpione → żywe
+- Jozz-Cave-Workbench: +1 commit
 
 ## Lekcje, które przeszły między światami
 - **E17 — Najpierw intencja, potem skończone wykonanie** (Box3d-Character-Controler → Combat-Lab). Źródło: https://github.com/Jozzpoly/Box3d-Character-Controler/blob/e7a98beaca4c010e056c31db97b33c05b4610e38/docs/PROJECT_STATE.md#L83-L128. Droga: Natywnie. Combat znał E17 z własnego BODY_WORLD (7.10), a negatywną połowę doczytał u dawcy. Drzwi w Medium powstały minutę przed użyciem, więc były zapisem, nie odkryciem.

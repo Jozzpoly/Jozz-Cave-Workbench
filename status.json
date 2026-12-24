@@ -7,26 +7,26 @@
     "repository": "Jozzpoly/Jozz-Cave-Workbench",
     "ref": "main",
     "commit": "b26c016d08b6e0d4f6c5d1d5f7619e46e25ca8c7",
-    "html_blob": "af48b463f12e86c8f3653319a4554e7eceaa716e",
-    "workflow_run": "https://github.com/Jozzpoly/Jozz-Cave-Workbench/actions/runs/51554977295"
+    "html_blob": "bd5d648e935e5eef98dcc7a705355216862d4b68",
+    "workflow_run": "https://github.com/Jozzpoly/Jozz-Cave-Workbench/actions/runs/51567978964"
   },
   "data": {
     "repository_count": 29,
     "scope": "public-repositories-only",
     "historical_snapshot": "2026-12-24",
-    "generated": "2026-12-24T09:24+00:00",
-    "generated_ts": 1798104289,
+    "generated": "2026-12-24T10:43+00:00",
+    "generated_ts": 1798108991,
     "auto_refresh": true,
     "refresh": "scheduled every 3 h on main, but GitHub drops scheduled runs under load: measured 14 Nov 2026, only about two runs a day actually fire. Published when a fact or the page changed, or the data is over 20 h old; 'generated' above says how old this data really is (.github/workflows/dom-odswiezanie.yml)",
     "coverage": "29/29",
     "api_unknown": [],
     "zagraj": {
-      "checked_at": "2026-12-24 09:25 UTC",
+      "checked_at": "2026-12-24 10:43 UTC",
       "answering": 11,
       "of": 11,
       "method": "HTTP GET bez przeglądarki: adres odpowiada albo nie. To nie jest test samej gry."
     },
-    "fingerprint": "77756b262652201e"
+    "fingerprint": "64be432864b9f9b4"
   },
   "limitations": [
     "experimental_only",
@@ -47,8 +47,8 @@
     "owner_approval": "activated once by merging the workflow into main (owner, 10 Nov 2026); the repository variable PUBLIKUJ_PAGES = nie turns it off",
     "tested_before_publishing": "Jaskinia's browser suites (tools/testy.py) and continuity from the page published before (tools/dom_ciaglosc_test.mjs)",
     "previous": {
-      "commit": "1417360725405f9e0c698fb2cc7ce99d754b1d09",
-      "data": "2026-12-24T01:35+00:00"
+      "commit": "b26c016d08b6e0d4f6c5d1d5f7619e46e25ca8c7",
+      "data": "2026-12-24T09:24+00:00"
     }
   }
 }
