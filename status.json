@@ -7,26 +7,26 @@
     "repository": "Jozzpoly/Jozz-Cave-Workbench",
     "ref": "main",
     "commit": "b26c016d08b6e0d4f6c5d1d5f7619e46e25ca8c7",
-    "html_blob": "66fb9fde0b3b9b418d81f29a2268d1e91e2a5395",
-    "workflow_run": "https://github.com/Jozzpoly/Jozz-Cave-Workbench/actions/runs/51701841306"
+    "html_blob": "12b761339543f6b4ba7e76b3f9688630404a887b",
+    "workflow_run": "https://github.com/Jozzpoly/Jozz-Cave-Workbench/actions/runs/51773238350"
   },
   "data": {
     "repository_count": 29,
     "scope": "public-repositories-only",
     "historical_snapshot": "2026-12-25",
-    "generated": "2026-12-25T01:28+00:00",
-    "generated_ts": 1798162114,
+    "generated": "2026-12-25T10:51+00:00",
+    "generated_ts": 1798195867,
     "auto_refresh": true,
     "refresh": "scheduled every 3 h on main, but GitHub drops scheduled runs under load: measured 14 Nov 2026, only about two runs a day actually fire. Published when a fact or the page changed, or the data is over 20 h old; 'generated' above says how old this data really is (.github/workflows/dom-odswiezanie.yml)",
     "coverage": "29/29",
     "api_unknown": [],
     "zagraj": {
-      "checked_at": "2026-12-25 01:29 UTC",
+      "checked_at": "2026-12-25 10:51 UTC",
       "answering": 11,
       "of": 11,
       "method": "HTTP GET bez przeglądarki: adres odpowiada albo nie. To nie jest test samej gry."
     },
-    "fingerprint": "6ced8dbe67b64a12"
+    "fingerprint": "b0060620a5e2b63b"
   },
   "limitations": [
     "experimental_only",
@@ -48,7 +48,7 @@
     "tested_before_publishing": "Jaskinia's browser suites (tools/testy.py) and continuity from the page published before (tools/dom_ciaglosc_test.mjs)",
     "previous": {
       "commit": "b26c016d08b6e0d4f6c5d1d5f7619e46e25ca8c7",
-      "data": "2026-12-24T10:43+00:00"
+      "data": "2026-12-25T01:28+00:00"
     }
   }
 }
