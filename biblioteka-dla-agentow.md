@@ -1,6 +1,6 @@
 # Biblioteka Jozzpoly — brief dla agentów
 
-Zrzut: 2026-12-28 22:45 UTC. Pokrycie: 29/29 repo (29 publicznych, 0 prywatnych). To migawka, nie żywa prawda: przed działaniem sprawdź żywy branch, PR i CI.
+Zrzut: 2026-12-29 07:26 UTC. Pokrycie: 29/29 repo (29 publicznych, 0 prywatnych). To migawka, nie żywa prawda: przed działaniem sprawdź żywy branch, PR i CI.
 
 ## Zasady pracy
 **Granica rozstrzygnięta przez właściciela, jego słowami (10 XI 2026):** „Istotne nieodwracalne decyzje dotyczące mojego dorobku, prywatności, dostępu, pieniędzy i rzeczywistego przełączenia używanej Jaskini” zostają z nim. Reszta to zawodowy osąd agentów.
@@ -43,7 +43,7 @@ _Czy postać w grze może naprawdę żyć: czuć, pamiętać, działać sama i b
 ### Llm-Live-NPC
 - Po co (hipoteza): NPC napędzany małym LLM, który mieszka w świecie: widzi tylko swoje, pamięta i działa wyłącznie przez sprawdzone możliwości świata.
 - README: [!IMPORTANT] Stan na 14 XI 2026 (Opus czatu, tylko dokumentacja). main to historyczne laboratorium transportu P0 z 5 IX 2026, nie obecna implementacja pięciu mieszkańców SPC. Nowszy kod leży w niescalonych PR-ach i nie jest zakwalifikowany przez właściciela. Mapa repo, wejście dla agentów i audyt ga
-- Życie: żywe · ostatnia aktywność: 6 dni temu · commitów 2629 · gałęzi 79 · PR otwartych 42
+- Życie: stygnące · ostatnia aktywność: 7 dni temu · commitów 2629 · gałęzi 79 · PR otwartych 42
 - Stan według repo (`docs/PROJECT_STATE.md`, 2026-09-05): „P0 — infrastructure + replaceable model transport qualified. Ready to close and move to P1.”
   - dalej według notatki: Can a lightweight LLM-driven NPC become a believable resident of a game world by receiving bounded perception, maintaining its own experience/beliefs, and acting only…
 - [poważne] 79 gałęzi na remote; 72 z nich nie ruszało się od ponad 3 tygodni i nie mieści się w main.
@@ -102,7 +102,7 @@ _Jak dać graczowi i aktorowi fizyczne ciało, które słucha intencji, zamiast 
 ### Jozz-Universal-Rig-Editor
 - Po co (hipoteza): Lokalny warsztat do riggowania intencji na prawdziwych assetach. Fundament przetestowałeś, potem świadomie go wstrzymałeś.
 - README: JURE is a local web workbench for visually authoring rig intent on real assets without making source files, renderer state, or runtime state the authored truth.
-- Życie: wstrzymane · ostatnia aktywność: 108 dni temu · commitów 372 · gałęzi 49 · PR otwartych 1
+- Życie: wstrzymane · ostatnia aktywność: 109 dni temu · commitów 372 · gałęzi 49 · PR otwartych 1
 - Stan według repo (`docs/STATUS.md`): „The owner-tested foundation is usable and the project is intentionally paused before the next fundamental product/design phase.”
   - dalej według notatki: Design JURE as the owner's practical visual rigging workbench for current projects, with JV/JV-Web as the first real consumer and later native JV / JV+VAW possible…
   - dalej według notatki: minimal SourceRevision vs placed source instance/registration semantics;
@@ -126,7 +126,7 @@ _Z czego jest zrobiony świat: edytowalna materia, cała planeta, skan, który m
 ### FrameMatter-Lab
 - Po co (hipoteza): Edytowalna materia świata, która bywa statyczna albo dynamiczna i nie traci przy tym tożsamości (Godot).
 - README: Research lab for an editable systemic-world substrate where local Matter can become static or dynamic physical space without logical identity collapsing into engine representation.
-- Życie: uśpione · ostatnia aktywność: 78 dni temu · commitów 796 · gałęzi 12 · PR otwartych 1
+- Życie: uśpione · ostatnia aktywność: 79 dni temu · commitów 796 · gałęzi 12 · PR otwartych 1
 - Dokumenty wejścia: `README.md`, `docs/archive/README.md`, `docs/evidence/README.md`
 - Repo: https://github.com/Jozzpoly/FrameMatter-Lab
 
@@ -149,7 +149,7 @@ _Zbuduj, uruchom, obserwuj, popraw, wsiądź i jedź: warsztat maszyn od wokseli
 ### PROJECT-ANVIL-Machine-Matter-Physical-Fabric-Laboratory
 - Po co (hipoteza): Maszyny z materii zamiast katalogu części: malujesz w materii właściwości, a laboratorium kompiluje je do fizyki.
 - README: Machine Matter / Physical Fabric Laboratory PROJECT ANVIL is an experimental R&D laboratory for a deliberately unusual idea: Author persistent semantic matter and local physical intent, then compile them into disposable runtime representations appropriate to the simulation.
-- Życie: żywe · ostatnia aktywność: 3 dni temu · commitów 605 · gałęzi 56 · PR otwartych 4
+- Życie: żywe · ostatnia aktywność: 4 dni temu · commitów 605 · gałęzi 56 · PR otwartych 4
 - Stan według repo (`docs/CURRENT_HANDOFF.md`): „SEALED — HANDOFF READY / ANVIL-10 ACCEPTED / EPOCH I CLOSED / P06 PRODUCT DESIGN ACCEPTED / C6 IMPLEMENTATION READY / NO ACTIVE MATERIAL WORK / I1 NEXT”
 - [średnie] main stoi od 21 sie, a najświeższy commit jest na integration/r2-jaskinia-sliders (25 gru).
 - [średnie] 56 gałęzi na remote; 24 z nich nie ruszało się od ponad 3 tygodni i nie mieści się w main.
@@ -163,7 +163,7 @@ _Zbuduj, uruchom, obserwuj, popraw, wsiądź i jedź: warsztat maszyn od wokseli
 ### JV-Box3D-Web-experiment
 - Po co (hipoteza): JV Web: przeglądarkowa linia Jozz Vehicle, którą można prowadzić na komputerze i telefonie; demo dla znajomych.
 - README: JV Web is the browser product line for Jozz Vehicle: a driveable desktop/mobile product, practical vehicle-physics R&D surface and evidence-backed experimentation environment.
-- Życie: żywe · ostatnia aktywność: 4 dni temu · commitów 2045 · gałęzi 9 · PR otwartych 0
+- Życie: żywe · ostatnia aktywność: 5 dni temu · commitów 2045 · gałęzi 9 · PR otwartych 0
 - Stan według repo (`docs/PROJECT_STATE.md`, 2026-09-13): „NORMAL PRODUCT ITERATION / SPAWN QOL ACCEPTED”
   - dalej według notatki: Spawn no longer controls the schedule.
   - dalej według notatki: useful natural physical steering self-return;
@@ -177,7 +177,7 @@ _Zbuduj, uruchom, obserwuj, popraw, wsiądź i jedź: warsztat maszyn od wokseli
 ### voxel-aeronautics-workshop
 - Po co (hipoteza): Warsztat maszyn budowanych blok po bloku: budujesz, uruchamiasz w fizyce i rozumiesz, dlaczego lecą albo się rozpadają.
 - README: Workbench Foundation - Gate C Stable Base Desktop voxel engineering sandbox where the player builds, tests and pilots their own machine. Gate C is the stable gameplay base: Blueprint v12 Assembly Spaces, deterministic multi-body compilation, articulated real-Cannon flight, strict runtime ownership a
-- Życie: żywe · ostatnia aktywność: 6 dni temu · commitów 560 · gałęzi 3 · PR otwartych 1
+- Życie: stygnące · ostatnia aktywność: 7 dni temu · commitów 560 · gałęzi 3 · PR otwartych 1
 - Stan według repo (`AI_PROJECT_MEMORY.md`): „Current source of truth: Workbench Foundation on stable Gate C.”
 - [średnie] 5 dokumentów wejścia na main: AI_PROJECT_MEMORY.md, README.md, docs/README.md, docs/recovery/README.md i inne.
 - Dokumenty wejścia: `AI_PROJECT_MEMORY.md`, `README.md`, `docs/README.md`, `docs/recovery/README.md`, `tools/blockbench_import_studio/README.md`
@@ -228,7 +228,7 @@ _Grać razem: karty przy wspólnym stole, wspólny fizyczny świat, kooperacja w
 ### Tysi-c-The-Game
 - Po co (hipoteza): Tysiąc w przeglądarce dla znajomych: prywatne stoły, boty i fizyczny język kart.
 - README: Codename: Tysiąc The Game Browser-first Tysiąc for desktop and mobile: private friend tables, bots, explicit rule profiles, and a presentation layer rebuilt around a more physical digital-card language.
-- Życie: żywe · ostatnia aktywność: 3 dni temu · commitów 1090 · gałęzi 81 · PR otwartych 7
+- Życie: żywe · ostatnia aktywność: 4 dni temu · commitów 1090 · gałęzi 81 · PR otwartych 7
 - Stan według repo (`docs/EXECUTION_STATE.md`, 2026-10-20): „Tysiąc is a real, playable three-player digital card table for desktop and mobile, solo/bot and friend play — not a generic card framework, repository-cleanup exercise, or permanent R&D treadmill. Physical card continuity, permissive manipulation, visual…”
   - dalej według notatki: On kontynuuj: start with the 19–20 October campaign closure, verify fresh HEAD/CI of #75/#76/#77, exact stable-candidate.txt, public Golden API (without redeploy) and…
 - [poważne] 81 gałęzi na remote; 65 z nich nie ruszało się od ponad 3 tygodni i nie mieści się w main.
@@ -243,7 +243,7 @@ _Grać razem: karty przy wspólnym stole, wspólny fizyczny świat, kooperacja w
 ### cloudflare-multiplayer-lab
 - Po co (hipoteza): MultiWorld: wspólny fizyczny świat w przeglądarce. Serwer na Cloudflare liczy fizykę Box3D.
 - README: Evidence-driven R&D laboratory for multiplayer / shared-world technology.
-- Życie: żywe · ostatnia aktywność: 3 dni temu · commitów 2011 · gałęzi 4 · PR otwartych 0
+- Życie: żywe · ostatnia aktywność: 4 dni temu · commitów 2011 · gałęzi 4 · PR otwartych 0
 - Dokumenty wejścia wskazują gałęzie: `archive/multi-world-history-2026-09-18`
 - Dokumenty wejścia: `AGENTS.md`, `README.md`
 - Pages: https://cloudflare-multiplayer-lab-staging.jozzpoly.workers.dev/world-v0/
@@ -255,7 +255,7 @@ _Jak Ty i agenci dzielicie rzeczywistość projektów, żebyś nie był kurierem
 ### Jozz-Cave-Workbench
 - Po co (hipoteza): Stara Jaskinia (v6) z października. Nikt jej już nie rozwija: zostaje miarą wyglądu i ręki, a jej automat dalej liczy fakty o repozytoriach.
 - README: [!IMPORTANT] Stan na 14 XI 2026 (Opus czatu, autor większości tego repo; tylko dokumentacja). Kilka zdań niżej jest nieaktualnych: - „Status: v6.4, 21 Oct, in the owner's private claude.ai artifact” — żywa jest v6.4.1 na GitHub Pages, publikowana automatem dom-odswiezanie.yml (od 10 XI; harmonogram 
-- Życie: żywe · ostatnia aktywność: dziś · commitów 478 · gałęzi 39 · PR otwartych 2
+- Życie: żywe · ostatnia aktywność: dziś · commitów 479 · gałęzi 39 · PR otwartych 2
 - [średnie] 39 gałęzi na remote; 17 z nich nie ruszało się od ponad 3 tygodni i nie mieści się w main.
 - [średnie] 18 gałęzi mieści się w całości w main: ich usunięcie nie straci żadnego commita.
 - Dokumenty wejścia wskazują gałęzie: `gh-pages`, `v6-materialy`
@@ -281,7 +281,7 @@ _Czy da się złożyć całość: żywą krainę, w której mieszkańcy żyją z
 ### Feniks-Studio
 - Po co (hipoteza): Warsztat do tworzenia miejsc, rzeczy i eksperymentów przyszłego Feniksa. Dziś badania i plan bez aplikacji: budowę wstrzymałeś, a Jaskinia jest jednym z kandydatów na jego dom.
 - README: [!IMPORTANT] Gdzie naprawdę jest kod (stan na 14 XI 2026, Opus Code; tylko dokumentacja). main nie zawiera aplikacji i to jest prawda — ale do dziś nie mówił, gdzie ona jest, więc agent wchodzący tutaj jej nie znajdował. Jest w dwóch niescalonych gałęziach: | Gdzie | Co tam jest | Ostatnia praca | |
-- Życie: żywe · ostatnia aktywność: 6 dni temu · commitów 25 · gałęzi 9 · PR otwartych 3
+- Życie: stygnące · ostatnia aktywność: 7 dni temu · commitów 25 · gałęzi 9 · PR otwartych 3
 - Dokumenty wejścia wskazują gałęzie: `checkpoint/astra-v5-core-2026-10-18`, `experiment/tworzywo-construction`
 - Dokumenty wejścia: `AGENTS.md`, `README.md`
 - Repo: https://github.com/Jozzpoly/Feniks-Studio
@@ -314,7 +314,7 @@ _Repo nowsze niż ostatni przegląd Claude. Przypisanie do rodziny to propozycja
 ### Jaskinia
 - Po co (hipoteza): Dom na wszystko, co robisz: projekty, gry i narzędzia w oknach, które sam układasz, i agenci, którzy pracują tu razem z Tobą.
 - README: Dom właściciela dla ludzi i agentów: tu leżą jego projekty, gry i narzędzia, tu je otwiera w oknach, gra w nie i buduje, a agenci pracują przy tym razem z nim. Żywy adres: jaskinia.jozzpoly.workers.dev/jaskinia/. Czytać może każdy, bez logowania; zmieniać tylko z kluczem albo jako propozycję.
-- Życie: żywe · ostatnia aktywność: dziś · commitów 3022 · gałęzi 25 · PR otwartych 4
+- Życie: żywe · ostatnia aktywność: dziś · commitów 3027 · gałęzi 25 · PR otwartych 4
 - [średnie] 14 dokumentów wejścia na main: AGENTS.md, README.md, proby/README.md, docs/dawcy/README.md i inne.
 - Dokumenty wejścia wskazują gałęzie: `fable/okno-rzecz`
 - Dokumenty wejścia: `AGENTS.md`, `README.md`, `proby/README.md`, `docs/dawcy/README.md`, `proby/b1-drzwi-passkey/README.md`, `proby/e1-wersje/README.md`
@@ -323,7 +323,7 @@ _Repo nowsze niż ostatni przegląd Claude. Przypisanie do rodziny to propozycja
 ### Coopege
 - Po co (hipoteza): Kooperacyjne RPG akcji dla dwóch graczy w jednej sieci: wspólny świat, jedna kamera i studio, w którym się ten świat układa.
 - README: [!IMPORTANT] Stan na 14 XI 2026 (Opus czatu, tylko dokumentacja). main opisuje stan z 15 VI 2026 (M8 VS-3, „owner retest”). Nowsza praca nigdy nie trafiła na main: łańcuch B1–B5 i odrodzenie R0 z 22–23 X (PR #1–#8), dokument autorski A0/A1 i dwa eksperymenty edytora z 9–10 XI (PR #11–#13). Ostatnia 
-- Życie: żywe · ostatnia aktywność: 6 dni temu · commitów 300 · gałęzi 21 · PR otwartych 11
+- Życie: stygnące · ostatnia aktywność: 7 dni temu · commitów 300 · gałęzi 21 · PR otwartych 11
 - Stan według repo (`docs/process/CURRENT_MILESTONE.md`, 2026-06-14): „M7 TECH_VERIFIED / OWNER_ACCEPTED_WITH_DEBT / SUCCESSOR_REVIEWED”
 - [średnie] 21 gałęzi na remote; 19 z nich nie ruszało się od ponad 3 tygodni i nie mieści się w main.
 - [średnie] 9 dokumentów wejścia na main: AGENTS.md, AI_PROJECT_MEMORY.md, README.md, START_HERE.md i inne.
@@ -343,10 +343,13 @@ _Repo nowsze niż ostatni przegląd Claude. Przypisanie do rodziny to propozycja
 - Dokumenty wejścia: `AI_PROJECT_MEMORY.md`, `README.md`, `docs/CURRENT_STATE_AND_BRANCH_CONSOLIDATION_2026-12-07.md`, `docs/README.md`, `results/README.md`, `research-archives/c0-s0b4-review-2026-12-06.tar.gz.b64/README.md`
 - Repo: https://github.com/Jozzpoly/planet-matter-lab
 
-## Zmiany od poprzedniego zrzutu (2026-12-28 11:57 UTC)
-- Jaskinia: +65 commitów, +3 gałęzie, −7 gałęzi (usunięte)
+## Zmiany od poprzedniego zrzutu (2026-12-28 22:45 UTC)
+- Jaskinia: +5 commitów, +2 gałęzie, −2 gałęzie (usunięte)
 - Jozz-Cave-Workbench: +1 commit
-- nowe ustalenia: Jaskinia:szkice-pr
+- voxel-aeronautics-workshop: życie: żywe → stygnące
+- Llm-Live-NPC: życie: żywe → stygnące
+- Coopege: życie: żywe → stygnące
+- Feniks-Studio: życie: żywe → stygnące
 
 ## Lekcje, które przeszły między światami
 - **E17 — Najpierw intencja, potem skończone wykonanie** (Box3d-Character-Controler → Combat-Lab). Źródło: https://github.com/Jozzpoly/Box3d-Character-Controler/blob/e7a98beaca4c010e056c31db97b33c05b4610e38/docs/PROJECT_STATE.md#L83-L128. Droga: Natywnie. Combat znał E17 z własnego BODY_WORLD (7.10), a negatywną połowę doczytał u dawcy. Drzwi w Medium powstały minutę przed użyciem, więc były zapisem, nie odkryciem.
